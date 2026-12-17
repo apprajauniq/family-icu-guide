@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Medical Emergency &amp; ICU Guide</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Family Emergency &amp; ICU Guide" />
+  <meta property="og:description" content="Free. No login. Handover card, ICU questions and warning signs for families." />
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/preview.png" />
+  <meta name="description" content="Free, private, offline-ready family guide for medical emergencies and ICU admissions. By Dr Krishna K Chaitanya, Critical Care Physician — Health for All." />
+  <style>
+    :root {
+      --bg: #f5f8f8;
+      --surface: #ffffff;
+      --soft: #eef5f4;
+      --text: #16242b;
+      --muted: #5a6d77;
+      --border: #dde6e9;
+      --primary: #0f766e;
+      --primary-dark: #0b5a54;
+      --primary-light: #e6f4f2;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --whatsapp: #16a34a;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 10px rgba(22, 36, 43, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    body { padding-bottom: 84px; }
+
+    /* Slim Emergency Bar */
+    .emergency-bar {
+      background: var(--danger);
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+    }
+    .emergency-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .call-group { display: flex; gap: 6px; flex-shrink: 0; }
+    .call-btn {
+      background: #fff;
+      color: var(--danger);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Clean Header */
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 16px 20px;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .byline {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      opacity: 0.94;
+      font-weight: 500;
+    }
+    .lang-select {
+      background: rgba(255,255,255,0.96);
+      color: var(--text);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      max-width: 170px;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fade 0.16s ease; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Collapsible Sections */
+    details.clean-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.clean-acc summary {
+      list-style: none;
+      padding: 15px 18px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.clean-acc summary::-webkit-details-marker { display: none; }
+    details.clean-acc summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    details.clean-acc[open] summary::after { content: "−"; }
+    details.clean-acc[open] summary { border-bottom: 1px solid var(--border); }
+    .acc-body { padding: 14px 18px 18px; }
+
+    /* Forms */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid #cbd7dc;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .field textarea { min-height: 70px; resize: vertical; }
+
+    .critical-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .critical-box label { color: var(--danger); }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid var(--danger-border); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* Preview */
+    .preview {
+      margin-top: 14px;
+      background: #f8fbfb;
+      border: 1px dashed #b0c4ca;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      color: var(--text);
+    }
+
+    /* Contacts */
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: #fafcfc;
+    }
+    .contact-row strong { display: block; font-size: 0.94rem; }
+    .contact-row small { color: var(--muted); font-size: 0.8rem; }
+
+    /* Checklist */
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .prog-bar {
+      height: 8px;
+      background: #e3ebee;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .group-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      margin: 16px 0 8px;
+    }
+    .chk {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .chk.done { background: var(--primary-light); border-color: #a7dbd4; }
+    .chk input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--primary); flex-shrink: 0; }
+    .chk span { font-size: 0.94rem; line-height: 1.4; }
+    .chk.done span { text-decoration: line-through; color: #46615f; }
+
+    /* Questions */
+    .q-row {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: var(--soft);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      align-items: flex-start;
+    }
+    .q-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-row div:last-child { font-size: 0.95rem; font-weight: 600; }
+
+    /* Log entries */
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      background: #fafcfc;
+    }
+    .log-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .log-item p { margin: 0; font-size: 0.92rem; white-space: pre-wrap; }
+
+    /* Glossary & Prompts */
+    details.mini-acc {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 7px;
+      overflow: hidden;
+    }
+    details.mini-acc summary {
+      list-style: none;
+      padding: 11px 13px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    details.mini-acc summary::-webkit-details-marker { display: none; }
+    details.mini-acc summary::after { content: "+"; color: var(--primary); font-weight: 800; }
+    details.mini-acc[open] summary::after { content: "−"; }
+    details.mini-acc[open] summary { background: var(--primary-light); }
+    .mini-body { padding: 10px 13px 12px; font-size: 0.9rem; color: var(--muted); }
+
+    .prompt-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 9px;
+      background: #fafcfc;
+    }
+    .prompt-box strong { display: block; font-size: 0.92rem; margin-bottom: 5px; }
+    .prompt-box p { margin: 0 0 8px; font-size: 0.86rem; color: var(--muted); }
+
+    /* Clean Bottom Navigation (4 tabs only) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+    }
+    .nav-btn .ico { font-size: 1.15rem; line-height: 1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-light); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 12px 14px 8px;
+      line-height: 1.55;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(14px);
+      background: #16242b;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+    /* Country Emergency Modal */
+    .country-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 30, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+      max-width: 440px;
+      max-height: 82vh;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.22);
+    }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+    .modal-search {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-search input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd7dc;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .country-list {
+      overflow-y: auto;
+      padding: 8px 12px 14px;
+    }
+    .country-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .country-row:hover { background: var(--primary-light); }
+    .country-row strong { font-size: 0.94rem; }
+    .country-row small { color: var(--muted); font-size: 0.8rem; display: block; }
+    .num-badge {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    @media print {
+      .emergency-bar, .header, .bottom-nav, .btn-row, .footer, .toast, .panel, #install-btn, #panel-home > details { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      #panel-home { display: block !important; }
+      #handover-card > :not(#summary-preview) { display: none !important; }
+      .card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slim Universal Emergency Bar -->
+  <div class="emergency-bar">
+    <div class="emergency-inner">
+      <div id="t-emergency"><strong>Emergency?</strong> Call ambulance or go to ER first.</div>
+      <div class="call-group" style="flex-wrap:wrap;justify-content:flex-end;">
+        <button class="country-btn" id="open-country-btn">🌍 Country</button>
+        <span id="emergency-pills" style="display:flex;gap:6px;">
+          <a class="call-btn" href="tel:112">📞 112</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-row">
+        <div>
+          <h1 id="t-title">Family Emergency &amp; ICU Guide</h1>
+          <p class="byline">By Dr Krishna K Chaitanya, Critical Care Physician · Health for All</p>
+        </div>
+        <select id="lang-select" class="lang-select" aria-label="Choose Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="ar">العربية</option>
+          <option value="zh">中文</option>
+          <option value="ru">Русский</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: HOME (HANDOVER SUMMARY + COLLAPSIBLE CONTACTS) -->
+    <section id="panel-home" class="panel active">
+
+      <details class="clean-acc" id="warn-box">
+        <summary>🚨 Warning Signs: Call Emergency Now</summary>
+        <div class="acc-body">
+          <p class="sub">If any of these is present, call your emergency number at once. This list is not complete. If you are worried, call.</p>
+          <ul style="margin:0;padding-left:18px;"><li>Not breathing, or only gasping</li><li>Unresponsive or cannot be woken</li><li>Severe difficulty breathing, or blue or grey lips</li><li>Chest pain or pressure, especially with sweating or breathlessness</li><li>Sudden face drooping, arm or leg weakness, speech or vision trouble</li><li>A seizure lasting over 5 minutes, or repeated seizures</li><li>Heavy bleeding that does not stop with firm pressure</li><li>Swelling of lips, tongue or throat, or sudden severe allergy</li><li>Fever or infection with confusion, fast breathing or cold mottled skin</li><li>Serious head injury, or a fall with drowsiness or vomiting</li><li>Poisoning, overdose or snakebite</li></ul>
+          <p class="sub" style="margin:10px 0 0;">Not breathing normally: call, put the phone on speaker and follow the dispatcher's CPR instructions.</p>
+        </div>
+      </details>
+
+      <button class="btn btn-primary" id="install-btn" style="width:100%;margin-bottom:14px;">📲 Add to Home Screen</button>
+
+      <div class="card" id="handover-card">
+        <h2 id="t-summary-title">Patient Handover Card</h2>
+        <p class="sub" id="t-summary-sub">Fill once, then copy or share on WhatsApp with the ER or ICU team. Saved privately on your phone only.</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="p-name">Patient Name</label>
+            <input type="text" id="p-name" class="persist" placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="p-age">Age / Sex</label>
+            <input type="text" id="p-age" class="persist" placeholder="e.g., 68 / Male" />
+          </div>
+          <div class="field">
+            <label for="p-blood">Blood Group</label>
+            <select id="p-blood" class="persist">
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-weight">Weight (kg)</label>
+            <input type="text" id="p-weight" class="persist" placeholder="e.g., 70 kg or 154 lb" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="p-conditions">Known Conditions</label>
+          <input type="text" id="p-conditions" class="persist" placeholder="BP, Diabetes, Heart stent, Kidney, Asthma..." />
+        </div>
+
+        <div class="critical-box">
+          <div class="field" style="margin-bottom:0;">
+            <label for="p-critical">⚠️ Blood Thinners / Insulin / Steroids</label>
+            <input type="text" id="p-critical" class="persist" placeholder="Aspirin, Clopidogrel, Apixaban, Insulin, Steroids..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="p-meds">Other Daily Medicines</label>
+          <textarea id="p-meds" class="persist" placeholder="List medicines or keep strip photos in your phone"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="p-allergies">Allergies</label>
+            <input type="text" id="p-allergies" class="persist" placeholder="Drug / food allergies or None" />
+          </div>
+          <div class="field">
+            <label for="p-onset">Symptoms Started / Last Normal</label>
+            <input type="text" id="p-onset" class="persist" placeholder="e.g., Today 6:30 AM" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="p-history">Past Surgeries / ICU / Implants</label>
+          <input type="text" id="p-history" class="persist" placeholder="e.g., Bypass, Pacemaker, Previous ICU" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copy-summary-btn">Copy</button>
+          <button class="btn btn-whatsapp" id="wa-summary-btn">WhatsApp</button>
+          <button class="btn btn-outline" id="print-btn">Print</button>
+        </div>
+
+        <p class="sub" id="privacy-note" style="margin:10px 0 0;">Copy and WhatsApp send these details, including saved contacts, outside this phone.</p>
+        <div class="preview" id="summary-preview"></div>
+      </div>
+
+      <details class="clean-acc">
+        <summary id="t-contacts-title">📞 Quick Emergency Contacts</summary>
+        <div class="acc-body">
+          <p class="sub" id="t-contacts-sub">Save doctor, family, hospital, and insurance numbers for one-tap calling.</p>
+          <div id="contacts-list"></div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="c-name">Name / Hospital</label>
+              <input type="text" id="c-name" placeholder="Family doctor / Nearest hospital" />
+            </div>
+            <div class="field">
+              <label for="c-role">Role</label>
+              <input type="text" id="c-role" placeholder="Doctor / Insurance / Family" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" placeholder="+ country code and number" />
+          </div>
+          <button class="btn btn-primary btn-sm" id="add-contact-btn">+ Add Contact</button>
+        </div>
+      </details>
+
+    </section>
+
+    <!-- TAB 2: HOSPITAL BAG & Insurance CHECKLIST -->
+    <section id="panel-checklist" class="panel">
+      <div class="card">
+        <h2 id="t-bag-title">Hospital Bag &amp; Insurance Checklist</h2>
+        <p class="sub" id="t-bag-sub">Tick off items as you pack. Saved automatically on your phone.</p>
+
+        <div class="prog-head">
+          <span id="t-prog-label">Progress</span>
+          <span id="prog-text">0 / 0</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+
+        <div id="checklist-container"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-outline btn-sm" id="reset-checks-btn">Reset Checkboxes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ICU ROUNDS & FAMILY LOG -->
+    <section id="panel-icu" class="panel">
+      <div class="card">
+        <h2 id="t-icu-title">5 Questions for Daily ICU Rounds</h2>
+        <p class="sub" id="t-icu-sub">Keep these ready when speaking with the ICU team.</p>
+        <div id="questions-list"></div>
+      </div>
+
+      <details class="clean-acc">
+        <summary>More ICU Questions to Ask (15 Extra)</summary>
+        <div class="acc-body" id="extra-questions-list"></div>
+      </details>
+
+      <div class="card">
+        <h2 id="t-log-title">Daily Family Update Log</h2>
+        <p class="sub" id="t-log-sub">Note today’s update so all relatives stay clearly informed.</p>
+        <div class="field">
+          <label for="log-doctor">Doctor / Shift (optional)</label>
+          <input type="text" id="log-doctor" placeholder="e.g., Morning round" />
+        </div>
+        <div class="field">
+          <label for="log-note">Update &amp; Next 24-Hour Plan</label>
+          <textarea id="log-note" placeholder="Write key points here..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="save-log-btn">Save Update</button>
+          <button class="btn btn-whatsapp" id="wa-logs-btn">Share Latest</button>
+        </div>
+        <div id="logs-list" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MORE (GLOSSARY, SAFE AI PROMPTS, SHARE, ABOUT) -->
+    <section id="panel-more" class="panel">
+
+      <details class="clean-acc" open>
+        <summary id="t-glossary-title">Plain-English ICU Glossary</summary>
+        <div class="acc-body">
+          <p class="sub" id="t-glossary-sub">Simple explanations for common ICU words.</p>
+          <div id="glossary-list"></div>
+        </div>
+      </details>
+
+      <details class="clean-acc">
+        <summary id="t-ai-title">50 Safe AI Prompts for Families</summary>
+        <div class="acc-body">
+          <p class="sub" id="t-ai-sub">Remove patient name, phone, and hospital ID before pasting reports into any AI app.</p>
+          <div id="prompts-list"></div>
+        </div>
+      </details>
+
+      <div class="card">
+        <h2>About This Free Initiative</h2>
+        <p class="sub" style="margin-bottom:10px;">
+          Created by <strong>Dr Krishna K Chaitanya</strong>, Critical Care Physician — <em>Health for All</em>.<br/>
+          100% free, zero login, zero ads, and private: your details are saved only in this browser, unless you share them.<br/>Last updated: December 2026.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-whatsapp btn-sm" id="share-app-btn">Share on WhatsApp</button>
+          <a href="https://www.amazon.com/dp/B0HVN2PKWR" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Read Author's Book</a>
+          <button class="btn btn-danger-outline btn-sm" id="clear-all-btn">Clear My Data</button>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      English is complete; other languages are partly translated.<br/>
+      By Dr Krishna K Chaitanya, Critical Care Physician · Health for All<br/>
+      For family organization &amp; education only. Always call your <strong>local emergency number</strong> (tap <strong>🌍 Country</strong> above) or visit the nearest ER.
+    </footer>
+  </main>
+
+  <!-- Simple 4-Tab Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navigation">
+    <button class="nav-btn active" data-tab="home"><span class="ico">🩺</span><span id="nav-home">Home</span></button>
+    <button class="nav-btn" data-tab="checklist"><span class="ico">🎒</span><span id="nav-checklist">Checklist</span></button>
+    <button class="nav-btn" data-tab="icu"><span class="ico">📋</span><span id="nav-icu">ICU</span></button>
+    <button class="nav-btn" data-tab="more"><span class="ico">ℹ️</span><span id="nav-more">More</span></button>
+  </nav>
+
+  <!-- Worldwide Emergency Numbers Modal -->
+  <div class="modal-backdrop" id="country-modal" role="dialog" aria-modal="true" aria-label="Select Country Emergency Numbers">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>🌍 Worldwide Emergency Numbers</span>
+        <button class="btn btn-outline btn-sm" id="close-country-btn" style="padding:3px 9px;">✕</button>
+      </div>
+      <div class="modal-search">
+        <input type="text" id="country-search" placeholder="Type your country (e.g., USA, UK, India, UAE, Japan)..." autocomplete="off" />
+      </div>
+      <div class="country-list" id="country-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    const STORAGE_KEY = "family_icu_free_v2";
+
+    const I18N = {
+      en: {
+        emergency: "<strong>Emergency?</strong> Call ambulance or go to ER first.",
+        title: "Family Emergency & ICU Guide",
+        nav: { home: "Home", checklist: "Checklist", icu: "ICU", more: "More" },
+        summaryTitle: "Patient Handover Card",
+        summarySub: "Fill once, then copy or share on WhatsApp with the ER or ICU team. Saved privately on your phone only.",
+        contactsTitle: "📞 Quick Emergency Contacts",
+        contactsSub: "Save doctor, family, hospital, and insurance helpline numbers for one-tap calling.",
+        bagTitle: "Hospital Bag & Insurance Checklist",
+        bagSub: "Tick off items as you pack. Saved automatically on your phone.",
+        progLabel: "Progress",
+        icuTitle: "5 Questions for Daily ICU Rounds",
+        icuSub: "Keep these ready when speaking with the ICU team.",
+        logTitle: "Daily Family Update Log",
+        logSub: "Note today’s update so all relatives stay clearly informed.",
+        glossaryTitle: "Plain-English ICU Glossary",
+        glossarySub: "Simple explanations for common ICU words.",
+        aiTitle: "50 Safe AI Prompts for Families",
+        aiSub: "Remove patient name, phone, and hospital ID before pasting reports into any AI app.",
+        questions: [
+          "What is the main problem right now, in simple words?",
+          "Is my relative stable, improving, or worsening compared to yesterday?",
+          "What are the next 24-hour goals or major tests planned?",
+          "Are there any urgent decisions or consent forms we need to understand?",
+          "What can the family do today to help?"
+        ],
+        groups: [
+          { t: "Documents", i: ["Photo ID / passport of patient and attendant", "Last 3 months' prescriptions", "Recent blood tests, ECG, scan reports", "Previous discharge summaries", "Stent / pacemaker / implant cards"] },
+          { t: "Medical Essentials", i: ["Current medicine strips (especially BP, sugar, blood thinners)", "Written allergy list", "Inhalers, glucometer, glasses, hearing aid"] },
+          { t: "Insurance & Billing", i: ["Insurance card, policy or health coverage number", "Employer insurance details (if any)", "Check coverage limits, co-pay and exclusions", "Ask the billing desk if pre-approval is needed", "Keep ID copies and all receipts"] },
+          { t: "Hospital Logistics", i: ["Phone charger & power bank", "Spare clothes, shawl, slippers, toiletries", "Small cash + active bank card", "Notebook, pen & water bottle"] }
+        ]
+      },
+      hi: {
+        emergency: "<strong>आपातकाल?</strong> पहले एम्बुलेंस बुलाएं या ER ले जाएं।",
+        title: "परिवार आपातकालीन व ICU गाइड",
+        nav: { home: "होम", checklist: "चेकलिस्ट", icu: "ICU", more: "अधिक" },
+        summaryTitle: "मरीज़ हैंडओवर कार्ड",
+        summarySub: "एक बार भरें और ER या ICU टीम को कॉपी या WhatsApp करें। सब कुछ केवल आपके फोन में सेव रहता है।",
+        contactsTitle: "📞 आपातकालीन संपर्क",
+        contactsSub: "डॉक्टर, परिवार, अस्पताल और बीमा नंबर यहां सेव करें।",
+        bagTitle: "अस्पताल बैग व बीमा चेकलिस्ट",
+        bagSub: "पैकिंग के साथ टिक लगाते जाएं। यह फोन में अपने आप सेव होगा।",
+        progLabel: "प्रगति",
+        icuTitle: "ICU राउंड में पूछने वाले 5 सवाल",
+        icuSub: "डॉक्टर से बात करते समय ये सवाल तैयार रखें।",
+        logTitle: "दैनिक परिवार अपडेट डायरी",
+        logSub: "आज का अपडेट लिखें ताकि सभी परिजन सही जानकारी पा सकें।",
+        glossaryTitle: "सरल ICU शब्दावली",
+        glossarySub: "ICU के कठिन शब्दों का आसान अर्थ।",
+        aiTitle: "परिवारों के लिए सुरक्षित AI प्रॉम्प्ट्स",
+        aiSub: "AI ऐप में पेस्ट करने से पहले नाम, फोन और अस्पताल ID हटा दें।",
+        questions: [
+          "अभी सरल शब्दों में मुख्य समस्या क्या है?",
+          "कल की तुलना में स्थिति स्थिर है, बेहतर है या गंभीर?",
+          "अगले 24 घंटों का लक्ष्य और मुख्य टेस्ट क्या हैं?",
+          "क्या कोई तुरंत निर्णय या सहमति फॉर्म समझना ज़रूरी है?",
+          "आज परिवार क्या मदद कर सकता है?"
+        ],
+        groups: [
+          { t: "दस्तावेज़", i: ["मरीज़ और साथ वाले का पहचान पत्र / पासपोर्ट", "पिछले 3 महीनों की पर्चियाँ", "हाल की खून जांच, ECG और स्कैन रिपोर्ट", "पिछले डिस्चार्ज सारांश", "स्टेंट / पेसमेकर / इम्प्लांट कार्ड"] },
+          { t: "मेडिकल सामान", i: ["अभी चल रही दवाओं के पत्ते (BP, शुगर, खून पतला करने की दवा)", "एलर्जी की लिखित सूची", "इनहेलर, ग्लूकोमीटर, चश्मा, सुनने की मशीन"] },
+          { t: "बीमा और बिल", i: ["बीमा कार्ड या पॉलिसी नंबर", "कंपनी बीमा की जानकारी (यदि हो)", "कवरेज सीमा और को-पे जांचें", "बिलिंग डेस्क से पूछें कि पूर्व-मंज़ूरी चाहिए या नहीं", "पहचान पत्र की प्रति और सभी रसीदें रखें"] },
+          { t: "अस्पताल व्यवस्था", i: ["फोन चार्जर व पावर बैंक", "अतिरिक्त कपड़े, शॉल, चप्पल, रोज़ का सामान", "थोड़ा नकद + कार्ड", "नोटबुक, पेन व पानी की बोतल"] }
+        ]
+      },
+      te: {
+        emergency: "<strong>అత్యవసరమా?</strong> ముందుగా అంబులెన్స్ లేదా ERకి వెళ్లండి.",
+        title: "కుటుంబ అత్యవసర & ICU గైడ్",
+        nav: { home: "హోమ్", checklist: "చెక్‌లిస్ట్", icu: "ICU", more: "మరిన్ని" },
+        summaryTitle: "పేషెంట్ హ్యాండోవర్ కార్డు",
+        summarySub: "ఒకసారి నింపి ER లేదా ICU బృందానికి కాపీ లేదా WhatsApp చేయండి. వివరాలు మీ ఫోన్‌లోనే ఉంటాయి.",
+        contactsTitle: "📞 అత్యవసర నంబర్లు",
+        contactsSub: "డాక్టర్, కుటుంబం, ఆసుపత్రి మరియు బీమా నంబర్లు సేవ్ చేయండి.",
+        bagTitle: "ఆసుపత్రి బ్యాగ్ & Insurance చెక్‌లిస్ట్",
+        bagSub: "ప్యాక్ చేస్తున్న కొద్దీ టిక్ చేయండి. ఆటోమేటిక్‌గా సేవ్ అవుతుంది.",
+        progLabel: "పురోగతి",
+        icuTitle: "ICU రౌండ్లలో అడగాల్సిన 5 ప్రశ్నలు",
+        icuSub: "వైద్య బృందంతో మాట్లాడేటప్పుడు సిద్ధంగా ఉంచుకోండి.",
+        logTitle: "రోజువారీ కుటుంబ అప్‌డేట్ డైరీ",
+        logSub: "అందరికీ స్పష్టత కోసం నేటి అప్‌డేట్ నమోదు చేయండి.",
+        glossaryTitle: "సులభమైన ICU పదకోశం",
+        glossarySub: "సాధారణ ICU పదాలకు సులభమైన అర్థాలు.",
+        aiTitle: "కుటుంబాల కోసం సురక్షిత AI ప్రాంప్ట్స్",
+        aiSub: "రిపోర్టులు పేస్ట్ చేసే ముందు పేరు, ఫోన్ మరియు హాస్పిటల్ ID తొలగించండి.",
+        questions: [
+          "ప్రస్తుతం ప్రధాన సమస్య ఏమిటి? (సులభంగా చెప్పగలరా?)",
+          "నిన్నటితో పోలిస్తే పరిస్థితి స్థిరంగా ఉందా, మెరుగుపడిందా లేదా క్షీణిస్తోందా?",
+          "రాబోయే 24 గంటల లక్ష్యం మరియు ప్రధాన పరీక్షలు ఏమిటి?",
+          "మేము వెంటనే అర్థం చేసుకోవాల్సిన నిర్ణయాలు లేదా కన్సెంట్ ఫారమ్స్ ఉన్నాయా?",
+          "ఈరోజు కుటుంబం ఎలా సహాయం చేయగలదు?"
+        ],
+        groups: [
+          { t: "పత్రాలు", i: ["రోగి & సహాయకుడి ఫోటో ID / పాస్‌పోర్ట్", "గత 3 నెలల ప్రిస్క్రిప్షన్లు", "ఇటీవలి బ్లడ్ టెస్టులు, ECG, స్కాన్ రిపోర్టులు", "పాత డిశ్చార్జ్ సమ్మరీలు", "స్టెంట్ / పేస్‌మేకర్ / ఇంప్లాంట్ కార్డులు"] },
+          { t: "వైద్య అవసరాలు", i: ["ప్రస్తుత మందుల స్ట్రిప్స్ (BP, షుగర్, బ్లడ్ థిన్నర్లు)", "అలెర్జీల జాబితా", "ఇన్‌హేలర్, గ్లూకోమీటర్, కళ్లద్దాలు, హియరింగ్ ఎయిడ్"] },
+          { t: "బీమా & బిల్లింగ్", i: ["బీమా కార్డు లేదా పాలసీ నంబర్", "కంపెనీ బీమా వివరాలు (ఉంటే)", "కవరేజ్ పరిమితి & కో-పే తనిఖీ చేయండి", "ముందస్తు అనుమతి అవసరమా అని బిల్లింగ్ డెస్క్‌లో అడగండి", "ID కాపీలు & రసీదులు భద్రపరచండి"] },
+          { t: "ఏర్పాట్లు", i: ["ఫోన్ ఛార్జర్ & పవర్ బ్యాంక్", "అదనపు బట్టలు, శాలువా, చెప్పులు, టాయిలెట్రీస్", "చిన్న నగదు + కార్డు", "నోట్‌బుక్, పెన్ & నీళ్ల బాటిల్"] }
+        ]
+      },
+      ta: {
+        emergency: "<strong>அவசரமா?</strong> முதலில் ஆம்புலன்ஸ் அழைக்கவும் அல்லது ER செல்லவும்.",
+        title: "குடும்ப அவசர & ICU வழிகாட்டி",
+        nav: { home: "முகப்பு", checklist: "பட்டியல்", icu: "ICU", more: "மேலும்" },
+        summaryTitle: "நோயாளி விவர அட்டை",
+        summarySub: "ஒருமுறை நிரப்பி ER / ICU குழுவுடன் WhatsApp அல்லது Copy மூலம் பகிரவும். தகவல்கள் உங்கள் போனிலேயே இருக்கும்.",
+        contactsTitle: "📞 அவசர தொடர்பு எண்கள்",
+        contactsSub: "மருத்துவர், குடும்பம், மருத்துவமனை மற்றும் காப்பீடு எண்களைச் சேமிக்கவும்.",
+        bagTitle: "மருத்துவமனை பை & Insurance பட்டியல்",
+        bagSub: "பேக் செய்யும்போது டிக் செய்யவும். தானாகச் சேமிக்கப்படும்.",
+        progLabel: "முன்னேற்றம்",
+        icuTitle: "ICU ரவுண்ட்ஸில் கேட்க வேண்டிய 5 கேள்விகள்",
+        icuSub: "மருத்துவர் குழுவிடம் பேசும்போது தயாராக வைத்திருக்கவும்.",
+        logTitle: "தினசரி குடும்ப அப்டேட் குறிப்பு",
+        logSub: "அனைத்து உறவினர்களும் தெளிவாக அறிய இன்றைய தகவலை எழுதவும்.",
+        glossaryTitle: "எளிய ICU சொற்களஞ்சியம்",
+        glossarySub: "ICU சொற்களுக்கு எளிய விளக்கங்கள்.",
+        aiTitle: "பாதுகாப்பான AI குறிப்புகள்",
+        aiSub: "அறிக்கைகளை AI-இல் ஒட்டும் முன் பெயர், தொலைபேசி மற்றும் மருத்துவமனை ID-ஐ நீக்கவும்.",
+        questions: [
+          "தற்போது முக்கிய பிரச்சனை என்ன? எளிய வார்த்தைகளில் கூற முடியுமா?",
+          "நேற்றை விட நிலைமை சீராக உள்ளதா, முன்னேற்றமா அல்லது மோசமடைகிறதா?",
+          "அடுத்த 24 மணி நேர இலக்கு மற்றும் முக்கிய பரிசோதனைகள் என்ன?",
+          "உடனடி முடிவுகள் அல்லது ஒப்புதல் படிவங்கள் ஏதேனும் உள்ளனவா?",
+          "இன்று குடும்பத்தினர் எவ்வாறு உதவலாம்?"
+        ],
+        groups: [
+          { t: "ஆவணங்கள்", i: ["நோயாளி & உதவியாளரின் புகைப்பட ID / பாஸ்போர்ட்", "கடந்த 3 மாத மருந்துச் சீட்டுகள்", "சமீபத்திய இரத்த பரிசோதனை, ECG, ஸ்கேன்", "பழைய டிஸ்சார்ஜ் சுருக்கங்கள்", "ஸ்டென்ட் / பேஸ்மேக்கர் அட்டைகள்"] },
+          { t: "மருத்துவப் பொருட்கள்", i: ["தற்போதைய மருந்து அட்டைகள் (BP, சர்க்கரை, இரத்த மெலிவு மருந்துகள்)", "ஒவ்வாமை பட்டியல்", "இன்ஹேலர், குளுக்கோமீட்டர், கண்ணாடி, கேட்கும் கருவி"] },
+          { t: "காப்பீடு & கட்டணம்", i: ["காப்பீட்டு அட்டை அல்லது பாலிசி எண்", "நிறுவனக் காப்பீட்டு விவரங்கள் (இருந்தால்)", "காப்பீட்டு வரம்பு & கோ-பே சரிபார்க்கவும்", "முன் அனுமதி தேவையா என பில்லிங் பிரிவில் கேட்கவும்", "ID நகல்கள் & ரசீதுகளைப் பாதுகாக்கவும்"] },
+          { t: "வசதிகள்", i: ["போன் சார்ஜர் & பவர் பேங்க்", "உடைகள், சால்வை, செருப்பு, அத்தியாவசிய பொருட்கள்", "கொஞ்சம் ரொக்கம் + கார்டு", "நோட்புக், பேனா & தண்ணீர் பாட்டில்"] }
+        ]
+      },
+      kn: {
+        emergency: "<strong>ತುರ್ತು ಪರಿಸ್ಥಿತಿಯೇ?</strong> ಮೊದಲು ಆಂಬ್ಯುಲೆನ್ಸ್ ಕರೆ ಮಾಡಿ ಅಥವಾ ERಗೆ ತೆರಳಿ.",
+        title: "ಕುಟುಂಬ ತುರ್ತು & ICU ಮಾರ್ಗದರ್ಶಿ",
+        nav: { home: "ಹೋಮ್", checklist: "ಪಟ್ಟಿ", icu: "ICU", more: "ಇನ್ನಷ್ಟು" },
+        summaryTitle: "ರೋಗಿಯ ಹ್ಯಾಂಡ್‌ಓವರ್ ಕಾರ್ಡ್",
+        summarySub: "ಒಮ್ಮೆ ಭರ್ತಿ ಮಾಡಿ ER / ICU ತಂಡಕ್ಕೆ Copy ಅಥವಾ WhatsApp ಮಾಡಿ. ಮಾಹಿತಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.",
+        contactsTitle: "📞 ತುರ್ತು ಸಂಪರ್ಕಗಳು",
+        contactsSub: "ವೈದ್ಯರು, ಕುಟುಂಬ, ಆಸ್ಪತ್ರೆ ಮತ್ತು ವಿಮೆ ಸಂಖ್ಯೆಗಳನ್ನು ಉಳಿಸಿ.",
+        bagTitle: "ಆಸ್ಪತ್ರೆ ಬ್ಯಾಗ್ & Insurance ಪಟ್ಟಿ",
+        bagSub: "ಪ್ಯಾಕ್ ಮಾಡುವಾಗ ಟಿಕ್ ಮಾಡಿ. ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ.",
+        progLabel: "ಪ್ರಗತಿ",
+        icuTitle: "ICU ರೌಂಡ್‌ನಲ್ಲಿ ಕೇಳಬೇಕಾದ 5 ಪ್ರಶ್ನೆಗಳು",
+        icuSub: "ವೈದ್ಯರೊಂದಿಗೆ ಮಾತನಾಡುವಾಗ ಇವುಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ.",
+        logTitle: "ದೈನಂದಿನ ಕುಟುಂಬ ಅಪ್‌ಡೇಟ್ ಡೈರಿ",
+        logSub: "ಎಲ್ಲರಿಗೂ ಸ್ಪಷ್ಟತೆಗಾಗಿ ಇಂದಿನ ಅಪ್‌ಡೇಟ್ ಬರೆಯಿರಿ.",
+        glossaryTitle: "ಸರಳ ICU ಪದಕೋಶ",
+        glossarySub: "ಸಾಮಾನ್ಯ ICU ಪದಗಳ ಸರಳ ಅರ್ಥ.",
+        aiTitle: "ಸುರಕ್ಷಿತ AI ಪ್ರಾಂಪ್ಟ್‌ಗಳು",
+        aiSub: "AIಗೆ ಪೇಸ್ಟ್ ಮಾಡುವ ಮೊದಲು ಹೆಸರು, ಫೋನ್ ಮತ್ತು ಆಸ್ಪತ್ರೆ ID ತೆಗೆದುಹಾಕಿ.",
+        questions: [
+          "ಈಗಿನ ಪ್ರಮುಖ ಸಮಸ್ಯೆ ಏನು? ಸರಳವಾಗಿ ಹೇಳಬಲ್ಲಿರಾ?",
+          "ನಿನ್ನೆಗೆ ಹೋಲಿಸಿದರೆ ಸ್ಥಿತಿ ಸ್ಥಿರವಾಗಿದೆಯೇ, ಸುಧಾರಿಸುತ್ತಿದೆಯೇ ಅಥವಾ ಗಂಭೀರವಾಗುತ್ತಿದೆಯೇ?",
+          "ಮುಂದಿನ 24 ಗಂಟೆಗಳ ಗುರಿ ಮತ್ತು ಪ್ರಮುಖ ಪರೀಕ್ಷೆಗಳು ಯಾವುವು?",
+          "ನಾವು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬೇಕಾದ ತುರ್ತು ನಿರ್ಧಾರಗಳು ಅಥವಾ ಸಮ್ಮತಿ ಪತ್ರಗಳಿವೆಯೇ?",
+          "ಇಂದು ಕುಟುಂಬ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?"
+        ],
+        groups: [
+          { t: "ದಾಖಲೆಗಳು", i: ["ರೋಗಿ ಮತ್ತು ಸಹಾಯಕರ ಫೋಟೋ ID / ಪಾಸ್‌ಪೋರ್ಟ್", "ಕಳೆದ 3 ತಿಂಗಳ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್‌ಗಳು", "ಇತ್ತೀಚಿನ ರಕ್ತ ಪರೀಕ್ಷೆ, ECG, ಸ್ಕ್ಯಾನ್ ವರದಿಗಳು", "ಹಳೆಯ ಡಿಸ್ಚಾರ್ಜ್ ಸಾರಾಂಶಗಳು", "ಸ್ಟೆಂಟ್ / ಪೇಸ್‌ಮೇಕರ್ ಕಾರ್ಡ್‌ಗಳು"] },
+          { t: "ವೈದ್ಯಕೀಯ ವಸ್ತುಗಳು", i: ["ಪ್ರಸ್ತುತ ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ಸ್ (BP, ಸಕ್ಕರೆ, ರಕ್ತ ತೆಳುವಾಗಿಸುವ ಮಾತ್ರೆ)", "ಅಲರ್ಜಿ ಪಟ್ಟಿ", "ಇನ್ಹೇಲರ್, ಗ್ಲೂಕೋಮೀಟರ್, ಕನ್ನಡಕ, ಶ್ರವಣ ಸಾಧನ"] },
+          { t: "ವಿಮೆ & ಬಿಲ್", i: ["ವಿಮೆ ಕಾರ್ಡ್ ಅಥವಾ ಪಾಲಿಸಿ ಸಂಖ್ಯೆ", "ಕಂಪನಿ ವಿಮೆ ವಿವರ (ಇದ್ದರೆ)", "ಕವರೇಜ್ ಮಿತಿ ಮತ್ತು ಕೋ-ಪೇ ಪರಿಶೀಲಿಸಿ", "ಪೂರ್ವಾನುಮತಿ ಬೇಕೇ ಎಂದು ಬಿಲ್ಲಿಂಗ್ ಡೆಸ್ಕ್‌ನಲ್ಲಿ ಕೇಳಿ", "ID ಪ್ರತಿಗಳು ಮತ್ತು ರಸೀದಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ"] },
+          { t: "ಸಿದ್ಧತೆ", i: ["ಫೋನ್ ಚಾರ್ಜರ್ & ಪವರ್ ಬ್ಯಾಂಕ್", "ಹೆಚ್ಚುವರಿ ಬಟ್ಟೆ, ಶಾಲು, ಚಪ್ಪಲಿ", "ಸ್ವಲ್ಪ ನಗದು + ಕಾರ್ಡ್", "ನೋಟ್‌ಬುಕ್, ಪೆನ್ & ನೀರಿನ ಬಾಟಲ್"] }
+        ]
+      },
+      ml: {
+        emergency: "<strong>അടിയന്തരമാണോ?</strong> ആദ്യം ആംബുലൻസ് വിളിക്കുകയോ ER-ലേക്ക് പോകുകയോ ചെയ്യുക.",
+        title: "കുടുംബ അടിയന്തര & ICU ഗൈഡ്",
+        nav: { home: "ഹോം", checklist: "പട്ടിക", icu: "ICU", more: "കൂടുതൽ" },
+        summaryTitle: "രോഗിയുടെ വിവര കാർഡ്",
+        summarySub: "ഒരിക്കൽ പൂരിപ്പിച്ച് ER / ICU ടീമിന് Copy അല്ലെങ്കിൽ WhatsApp ചെയ്യുക. വിവരങ്ങൾ നിങ്ങളുടെ ഫോണിൽ മാത്രം.",
+        contactsTitle: "📞 അടിയന്തര നമ്പറുകൾ",
+        contactsSub: "ഡോക്ടർ, കുടുംബം, ആശുപത്രി, ഇൻഷുറൻസ് നമ്പറുകൾ സേവ് ചെയ്യുക.",
+        bagTitle: "ആശുപത്രി ബാഗ് & Insurance പട്ടിക",
+        bagSub: "പാക്ക് ചെയ്യുമ്പോൾ ടിക്ക് ചെയ്യുക. ഓട്ടോമാറ്റിക് ആയി സേവ് ആകും.",
+        progLabel: "പുരോഗതി",
+        icuTitle: "ICU റൗണ്ട്സിൽ ചോദിക്കേണ്ട 5 ചോദ്യങ്ങൾ",
+        icuSub: "ഡോക്ടറുമായി സംസാരിക്കുമ്പോൾ ഇവ തയ്യാറാക്കി വെക്കുക.",
+        logTitle: "ദിവസേനയുള്ള കുടുംബ അപ്ഡേറ്റ് ഡയറി",
+        logSub: "എല്ലാവർക്കും വ്യക്തതയ്ക്കായി ഇന്നത്തെ വിവരങ്ങൾ കുറിച്ചുവെക്കുക.",
+        glossaryTitle: "ലളിതമായ ICU പദകോശം",
+        glossarySub: "സാധാരണ ICU വാക്കുകളുടെ ലളിതമായ അർത്ഥം.",
+        aiTitle: "സുരക്ഷിത AI പ്രോംപ്റ്റുകൾ",
+        aiSub: "റിപ്പോർട്ടുകൾ പേസ്റ്റ് ചെയ്യും മുമ്പ് പേര്, ഫോൺ, ആശുപത്രി ID മാറ്റുക.",
+        questions: [
+          "ഇപ്പോഴത്തെ പ്രധാന പ്രശ്നം എന്താണ്? ലളിതമായി പറയാമോ?",
+          "ഇന്നലത്തേക്കാൾ നില സ്ഥിരമാണോ, മെച്ചപ്പെടുന്നുണ്ടോ, അതോ വഷളാകുന്നുണ്ടോ?",
+          "അടുത്ത 24 മണിക്കൂറിലെ ലക്ഷ്യങ്ങളും പ്രധാന ടെസ്റ്റുകളും എന്തൊക്കെയാണ്?",
+          "ഉടൻ എടുക്കേണ്ട തീരുമാനങ്ങളോ സമ്മതപത്രങ്ങളോ ഉണ്ടോ?",
+          "ഇന്ന് കുടുംബത്തിന് എങ്ങനെ സഹായിക്കാം?"
+        ],
+        groups: [
+          { t: "രേഖകൾ", i: ["രോഗിയുടെയും സഹായിയുടെയും ഫോട്ടോ ID / പാസ്‌പോർട്ട്", "കഴിഞ്ഞ 3 മാസത്തെ കുറിപ്പടികൾ", "അടുത്തിടെയുള്ള രക്തപരിശോധന, ECG, സ്കാൻ", "പഴയ ഡിസ്ചാർജ് സമ്മറികൾ", "സ്റ്റെന്റ് / പേസ്മേക്കർ കാർഡുകൾ"] },
+          { t: "വൈദ്യസാധനങ്ങൾ", i: ["നിലവിലുള്ള മരുന്നുകൾ (BP, ഷുഗർ, ബ്ലഡ് തിന്നറുകൾ)", "അലർജി ലിസ്റ്റ്", "ഇൻഹേലർ, ഗ്ലൂക്കോമീറ്റർ, കണ്ണട, ഹിയറിംഗ് എയ്ഡ്"] },
+          { t: "ഇൻഷുറൻസ് & ബില്ലിംഗ്", i: ["ഇൻഷുറൻസ് കാർഡ് അല്ലെങ്കിൽ പോളിസി നമ്പർ", "കമ്പനി ഇൻഷുറൻസ് വിവരങ്ങൾ (ഉണ്ടെങ്കിൽ)", "കവറേജ് പരിധിയും കോ-പേയും പരിശോധിക്കുക", "മുൻകൂർ അനുമതി വേണോ എന്ന് ബില്ലിംഗ് ഡെസ്കിൽ ചോദിക്കുക", "ID പകർപ്പുകളും രസീതുകളും സൂക്ഷിക്കുക"] },
+          { t: "സൗകര്യങ്ങൾ", i: ["ഫോൺ ചാർജർ & പവർ ബാങ്ക്", "വസ്ത്രങ്ങൾ, ഷാൾ, ചെരുപ്പ്, ടോയ്ലറ്ററീസ്", "കുറച്ച് ക്യാഷ് + കാർഡ്", "നോട്ട്ബുക്ക്, പേന & കുടിവെള്ളം"] }
+        ]
+      },
+      mr: {
+        emergency: "<strong>आणीबाणी आहे का?</strong> आधी अँब्युलन्स बोलवा किंवा ER मध्ये जा.",
+        title: "कौटुंबिक आपत्कालीन व ICU मार्गदर्शक",
+        nav: { home: "होम", checklist: "यादी", icu: "ICU", more: "अधिक" },
+        summaryTitle: "रुग्ण हँडओव्हर कार्ड",
+        summarySub: "एकदा भरा आणि ER / ICU टीमला Copy किंवा WhatsApp करा. माहिती फक्त तुमच्या फोनवर राहते.",
+        contactsTitle: "📞 आपत्कालीन संपर्क",
+        contactsSub: "डॉक्टर, कुटुंब, रुग्णालय व Insurance क्रमांक सेव्ह करा.",
+        bagTitle: "रुग्णालय बॅग व Insurance यादी",
+        bagSub: "पॅकिंग करताना टिक करा. फोनमध्ये आपोआप सेव्ह होईल.",
+        progLabel: "प्रगती",
+        icuTitle: "ICU राउंडला विचारायचे 5 प्रश्न",
+        icuSub: "डॉक्टरांशी बोलताना हे प्रश्न तयार ठेवा.",
+        logTitle: "दैनंदिन कुटुंब अपडेट नोंद",
+        logSub: "सर्व नातेवाईकांना योग्य माहिती मिळावी म्हणून आजची नोंद ठेवा.",
+        glossaryTitle: "सोपी ICU शब्दसूची",
+        glossarySub: "सामान्य ICU शब्दांचे सोपे अर्थ.",
+        aiTitle: "सुरक्षित AI प्रॉम्प्ट्स",
+        aiSub: "AI मध्ये पेस्ट करण्यापूर्वी नाव, फोन व रुग्णालय ID काढून टाका.",
+        questions: [
+          "सध्याची मुख्य समस्या सोप्या भाषेत काय आहे?",
+          "कालच्या तुलनेत प्रकृती स्थिर आहे, सुधारत आहे की गंभीर होत आहे?",
+          "पुढील 24 तासांचे ध्येय व मुख्य चाचण्या कोणत्या आहेत?",
+          "तातडीचे निर्णय किंवा संमतीपत्रे समजून घेणे गरजेचे आहे का?",
+          "आज कुटुंब काय मदत करू शकते?"
+        ],
+        groups: [
+          { t: "कागदपत्रे", i: ["रुग्ण व नातेवाईकाचे फोटो ओळखपत्र / पासपोर्ट", "मागील 3 महिन्यांच्या चिठ्ठ्या", "अलीकडील रक्त तपासणी, ECG व स्कॅन", "जुने डिस्चार्ज सारांश", "स्टेंट / पेसमेकर / इम्प्लांट कार्ड"] },
+          { t: "वैद्यकीय साहित्य", i: ["सध्याची औषधे (BP, साखर, रक्त पातळ करणाऱ्या गोळ्या)", "अॅलर्जीची यादी", "इनहेलर, ग्लुकोमीटर, चष्मा, श्रवणयंत्र"] },
+          { t: "विमा आणि बिल", i: ["विमा कार्ड किंवा पॉलिसी क्रमांक", "कंपनी विम्याची माहिती (असल्यास)", "कव्हरेज मर्यादा व को-पे तपासा", "पूर्वमंजुरी लागते का ते बिलिंग डेस्कला विचारा", "ओळखपत्राच्या प्रती व पावत्या जपा"] },
+          { t: "व्यवस्था", i: ["फोन चार्जर व पॉवर बँक", "जादा कपडे, शाल, चप्पल", "थोडे रोख + कार्ड", "वही, पेन व पाण्याची बाटली"] }
+        ]
+      },
+      bn: {
+        emergency: "<strong>জরুরি অবস্থা?</strong> আগে অ্যাম্বুলেন্স ডাকুন বা ER-এ যান।",
+        title: "পারিবারিক জরুরি ও ICU গাইড",
+        nav: { home: "হোম", checklist: "তালিকা", icu: "ICU", more: "আরও" },
+        summaryTitle: "রোগীর হ্যান্ডওভার কার্ড",
+        summarySub: "একবার পূরণ করে ER বা ICU টিমকে Copy বা WhatsApp করুন। তথ্য শুধু আপনার ফোনেই থাকবে।",
+        contactsTitle: "📞 জরুরি যোগাযোগ",
+        contactsSub: "ডাক্তার, পরিবার, হাসপাতাল ও Insurance নম্বর সেভ করুন।",
+        bagTitle: "হাসপাতাল ব্যাগ ও Insurance তালিকা",
+        bagSub: "প্যাক করার সাথে সাথে টিক দিন। নিজে থেকেই সেভ হবে।",
+        progLabel: "অগ্রগতি",
+        icuTitle: "ICU রাউন্ডে করার ৫টি প্রশ্ন",
+        icuSub: "ডাক্তারের সাথে কথা বলার সময় তৈরি রাখুন।",
+        logTitle: "দৈনিক পারিবারিক আপডেট ডায়েরি",
+        logSub: "সবার সুবিধার জন্য আজকের আপডেট লিখে রাখুন।",
+        glossaryTitle: "সহজ ICU শব্দকোষ",
+        glossarySub: "সাধারণ ICU শব্দের সহজ ব্যাখ্যা।",
+        aiTitle: "নিরাপদ AI প্রম্পট",
+        aiSub: "AI-তে পেস্ট করার আগে নাম, ফোন ও হাসপাতালের ID মুছে ফেলুন।",
+        questions: [
+          "এখন মূল সমস্যাটি কী? সহজ ভাষায় বলবেন কি?",
+          "গতকালের তুলনায় অবস্থা স্থিতিশীল, ভালো না খারাপ হচ্ছে?",
+          "আগামী ২৪ ঘণ্টার লক্ষ্য ও প্রধান পরীক্ষাগুলো কী?",
+          "কোনো জরুরি সিদ্ধান্ত বা কনসেন্ট ফর্ম বোঝার দরকার আছে কি?",
+          "আজ পরিবার কীভাবে সাহায্য করতে পারে?"
+        ],
+        groups: [
+          { t: "নথিপত্র", i: ["রোগী ও সঙ্গীর ফটো ID / পাসপোর্ট", "গত ৩ মাসের প্রেসক্রিপশন", "সাম্প্রতিক রক্ত পরীক্ষা, ECG ও স্ক্যান", "পুরনো ডিসচার্জ সামারি", "স্টেন্ট / পেসমেকার কার্ড"] },
+          { t: "চিকিৎসা সামগ্রী", i: ["বর্তমান ওষুধের পাতা (BP, সুগার, ব্লাড থিনার)", "অ্যালার্জির তালিকা", "ইনহেলার, গ্লুকোমিটার, চশমা, হিয়ারিং এইড"] },
+          { t: "বীমা ও বিল", i: ["বীমা কার্ড বা পলিসি নম্বর", "কোম্পানির বীমার তথ্য (থাকলে)", "কভারেজ সীমা ও কো-পে যাচাই করুন", "আগাম অনুমোদন লাগবে কিনা বিলিং ডেস্কে জিজ্ঞাসা করুন", "ID-র কপি ও রসিদ রাখুন"] },
+          { t: "প্রয়োজনীয় জিনিস", i: ["ফোন চার্জার ও পাওয়ার ব্যাংক", "অতিরিক্ত কাপড়, শাল, চটি", "অল্প নগদ + কার্ড", "খাতা, কলম ও জলের বোতল"] }
+        ]
+      },
+      gu: {
+        emergency: "<strong>ઈમરજન્સી?</strong> પહેલા એમ્બ્યુલન્સ બોલાવો અથવા ER જાઓ.",
+        title: "કુટુંબ ઈમરજન્સી અને ICU માર્ગદર્શિકા",
+        nav: { home: "હોમ", checklist: "યાદી", icu: "ICU", more: "વધુ" },
+        summaryTitle: "દર્દીનું હેન્ડઓવર કાર્ડ",
+        summarySub: "એકવાર ભરીને ER / ICU ટીમને Copy અથવા WhatsApp કરો. બધી માહિતી ફક્ત તમારા ફોનમાં રહે છે.",
+        contactsTitle: "📞 ઈમરજન્સી સંપર્કો",
+        contactsSub: "ડૉક્ટર, કુટુંબ, હોસ્પિટલ અને Insurance નંબર સેવ કરો.",
+        bagTitle: "હોસ્પિટલ બેગ અને Insurance યાદી",
+        bagSub: "પેક કરતી વખતે ટિક કરો. ફોનમાં આપોઆપ સેવ થશે.",
+        progLabel: "પ્રગતિ",
+        icuTitle: "ICU રાઉન્ડમાં પૂછવાના 5 પ્રશ્નો",
+        icuSub: "ડૉક્ટર સાથે વાત કરતી વખતે તૈયાર રાખો.",
+        logTitle: "દૈનિક કુટુંબ અપડેટ ડાયરી",
+        logSub: "બધા સંબંધીઓને સ્પષ્ટ માહિતી રહે તે માટે આજનું અપડેટ લખો.",
+        glossaryTitle: "સરળ ICU શબ્દકોશ",
+        glossarySub: "સામાન્ય ICU શબ્દોનો સરળ અર્થ.",
+        aiTitle: "સુરક્ષિત AI પ્રોમ્પ્ટ્સ",
+        aiSub: "AI માં પેસ્ટ કરતા પહેલા નામ, ફોન અને હોસ્પિટલ ID દૂર કરો.",
+        questions: [
+          "હાલમાં મુખ્ય સમસ્યા શું છે? સરળ શબ્દોમાં જણાવશો?",
+          "ગઈકાલની તુલનામાં સ્થિતિ સ્થિર છે, સુધરી રહી છે કે બગડી રહી છે?",
+          "આગામી 24 કલાકના લક્ષ્યો અને મુખ્ય ટેસ્ટ કયા છે?",
+          "શું કોઈ તાત્કાલિક નિર્ણય અથવા સંમતિ પત્ર સમજવું જરૂરી છે?",
+          "આજે કુટુંબ કેવી રીતે મદદ કરી શકે?"
+        ],
+        groups: [
+          { t: "દસ્તાવેજો", i: ["દર્દી અને સાથીદારનું ફોટો ID / પાસપોર્ટ", "છેલ્લા 3 મહિનાના પ્રિસ્ક્રિપ્શન", "તાજેતરના બ્લડ ટેસ્ટ, ECG અને સ્કેન", "જૂના ડિસ્ચાર્જ સારાંશ", "સ્ટેન્ટ / પેસમેકર કાર્ડ"] },
+          { t: "મેડિકલ વસ્તુઓ", i: ["હાલની દવાઓ (BP, શુગર, લોહી પાતળું કરવાની)", "એલર્જીની યાદી", "ઈન્હેલર, ગ્લુકોમીટર, ચશ્મા, હિયરિંગ એઈડ"] },
+          { t: "વીમો અને બિલ", i: ["વીમા કાર્ડ અથવા પોલિસી નંબર", "કંપની વીમાની વિગત (હોય તો)", "કવરેજ મર્યાદા અને કો-પે તપાસો", "પૂર્વ મંજૂરી જોઈએ કે કેમ તે બિલિંગ ડેસ્ક પર પૂછો", "ID નકલો અને રસીદો સાચવો"] },
+          { t: "વ્યવસ્થા", i: ["ફોન ચાર્જર અને પાવર બેંક", "વધારાના કપડાં, શાલ, ચપ્પલ", "થોડી રોકડ + કાર્ડ", "નોટબુક, પેન અને પાણીની બોટલ"] }
+        ]
+      },
+      pa: {
+        emergency: "<strong>ਐਮਰਜੈਂਸੀ?</strong> ਪਹਿਲਾਂ ਐਂਬੂਲੈਂਸ ਬੁਲਾਓ ਜਾਂ ER ਜਾਓ।",
+        title: "ਪਰਿਵਾਰਕ ਐਮਰਜੈਂਸੀ ਤੇ ICU ਗਾਈਡ",
+        nav: { home: "ਹੋਮ", checklist: "ਸੂਚੀ", icu: "ICU", more: "ਹੋਰ" },
+        summaryTitle: "ਮਰੀਜ਼ ਹੈਂਡਓਵਰ ਕਾਰਡ",
+        summarySub: "ਇੱਕ ਵਾਰ ਭਰੋ ਤੇ ER / ICU ਟੀਮ ਨੂੰ Copy ਜਾਂ WhatsApp ਕਰੋ। ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ 'ਤੇ ਰਹਿੰਦੀ ਹੈ।",
+        contactsTitle: "📞 ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ",
+        contactsSub: "ਡਾਕਟਰ, ਪਰਿਵਾਰ, ਹਸਪਤਾਲ ਅਤੇ ਬੀਮਾ ਨੰਬਰ ਸੇਵ ਕਰੋ।",
+        bagTitle: "ਹਸਪਤਾਲ ਬੈਗ ਤੇ Insurance ਸੂਚੀ",
+        bagSub: "ਪੈਕ ਕਰਦੇ ਸਮੇਂ ਟਿੱਕ ਲਗਾਓ। ਆਪਣੇ ਆਪ ਸੇਵ ਹੋਵੇਗਾ।",
+        progLabel: "ਤਰੱਕੀ",
+        icuTitle: "ICU ਰਾਊਂਡ ਵਿੱਚ ਪੁੱਛਣ ਵਾਲੇ 5 ਸਵਾਲ",
+        icuSub: "ਡਾਕਟਰ ਨਾਲ ਗੱਲ ਕਰਨ ਸਮੇਂ ਤਿਆਰ ਰੱਖੋ।",
+        logTitle: "ਰੋਜ਼ਾਨਾ ਪਰਿਵਾਰਕ ਅਪਡੇਟ ਡਾਇਰੀ",
+        logSub: "ਸਾਰੇ ਪਰਿਵਾਰਕ ਮੈਂਬਰਾਂ ਲਈ ਅੱਜ ਦੀ ਜਾਣਕਾਰੀ ਲਿਖੋ।",
+        glossaryTitle: "ਸੌਖੀ ICU ਸ਼ਬਦਾਵਲੀ",
+        glossarySub: "ਆਮ ICU ਸ਼ਬਦਾਂ ਦਾ ਸੌਖਾ ਅਰਥ।",
+        aiTitle: "ਸੁਰੱਖਿਅਤ AI ਪ੍ਰਾਂਪਟਸ",
+        aiSub: "AI ਵਿੱਚ ਪੇਸਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਨਾਮ, ਫ਼ੋਨ ਤੇ ਹਸਪਤਾਲ ID ਹਟਾਓ।",
+        questions: [
+          "ਹੁਣ ਮੁੱਖ ਸਮੱਸਿਆ ਕੀ ਹੈ? ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ।",
+          "ਕੱਲ੍ਹ ਦੇ ਮੁਕਾਬਲੇ ਹਾਲਤ ਸਥਿਰ ਹੈ, ਠੀਕ ਹੋ ਰਹੀ ਹੈ ਜਾਂ ਵਿਗੜ ਰਹੀ ਹੈ?",
+          "ਅਗਲੇ 24 ਘੰਟਿਆਂ ਦਾ ਟੀਚਾ ਤੇ ਮੁੱਖ ਟੈਸਟ ਕੀ ਹਨ?",
+          "ਕੀ ਕੋਈ ਜ਼ਰੂਰੀ ਫ਼ੈਸਲਾ ਜਾਂ ਸਹਿਮਤੀ ਫ਼ਾਰਮ ਸਮਝਣਾ ਜ਼ਰੂਰੀ ਹੈ?",
+          "ਅੱਜ ਪਰਿਵਾਰ ਕੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ?"
+        ],
+        groups: [
+          { t: "ਦਸਤਾਵੇਜ਼", i: ["ਮਰੀਜ਼ ਤੇ ਸਾਥੀ ਦਾ ਫ਼ੋਟੋ ID / ਪਾਸਪੋਰਟ", "ਪਿਛਲੇ 3 ਮਹੀਨਿਆਂ ਦੀਆਂ ਪਰਚੀਆਂ", "ਤਾਜ਼ਾ ਖੂਨ ਟੈਸਟ, ECG, ਸਕੈਨ", "ਪੁਰਾਣੇ ਡਿਸਚਾਰਜ ਸਾਰਾਂਸ਼", "ਸਟੈਂਟ / ਪੇਸਮੇਕਰ ਕਾਰਡ"] },
+          { t: "ਮੈਡੀਕਲ ਸਾਮਾਨ", i: ["ਮੌਜੂਦਾ ਦਵਾਈਆਂ (BP, ਸ਼ੂਗਰ, ਖੂਨ ਪਤਲਾ ਕਰਨ ਵਾਲੀ)", "ਐਲਰਜੀ ਸੂਚੀ", "ਇਨਹੇਲਰ, ਗਲੂਕੋਮੀਟਰ, ਐਨਕਾਂ, ਕੰਨਾਂ ਦੀ ਮਸ਼ੀਨ"] },
+          { t: "ਬੀਮਾ ਤੇ ਬਿੱਲ", i: ["ਬੀਮਾ ਕਾਰਡ ਜਾਂ ਪਾਲਿਸੀ ਨੰਬਰ", "ਕੰਪਨੀ ਬੀਮੇ ਦੀ ਜਾਣਕਾਰੀ (ਜੇ ਹੋਵੇ)", "ਕਵਰੇਜ ਹੱਦ ਤੇ ਕੋ-ਪੇ ਜਾਂਚੋ", "ਬਿਲਿੰਗ ਡੈਸਕ ਤੋਂ ਪੁੱਛੋ ਕਿ ਅਗਾਊਂ ਮਨਜ਼ੂਰੀ ਚਾਹੀਦੀ ਹੈ", "ID ਕਾਪੀਆਂ ਤੇ ਰਸੀਦਾਂ ਸੰਭਾਲੋ"] },
+          { t: "ਪ੍ਰਬੰਧ", i: ["ਫ਼ੋਨ ਚਾਰਜਰ ਤੇ ਪਾਵਰ ਬੈਂਕ", "ਵਾਧੂ ਕੱਪੜੇ, ਸ਼ਾਲ, ਚੱਪਲਾਂ", "ਥੋੜ੍ਹਾ ਨਕਦ + ਕਾਰਡ", "ਨੋਟਬੁੱਕ, ਪੈੱਨ ਤੇ ਪਾਣੀ ਦੀ ਬੋਤਲ"] }
+        ]
+      },
+      or: {
+        emergency: "<strong>ଜରୁରୀ ପରିସ୍ଥିତି?</strong> ପ୍ରଥମେ ଆମ୍ବୁଲାନ୍ସ ଡାକନ୍ତୁ କିମ୍ବା ER ଯାଆନ୍ତୁ।",
+        title: "ପରିବାର ଜରୁରୀକାଳୀନ ଓ ICU ଗାଇଡ୍",
+        nav: { home: "ହୋମ୍", checklist: "ତାଲିକା", icu: "ICU", more: "ଅଧିକ" },
+        summaryTitle: "ରୋଗୀ ହ୍ୟାଣ୍ଡଓଭର କାର୍ଡ",
+        summarySub: "ଥରେ ପୂରଣ କରି ER / ICU ଟିମ୍‌କୁ Copy କିମ୍ବା WhatsApp କରନ୍ତୁ। ତଥ୍ୟ କେବଳ ଆପଣଙ୍କ ଫୋନ୍‌ରେ ରହିବ।",
+        contactsTitle: "📞 ଜରୁରୀକାଳୀନ ନମ୍ବର",
+        contactsSub: "ଡାକ୍ତର, ପରିବାର, ଡାକ୍ତରଖାନା ଓ Insurance ନମ୍ବର ସେଭ୍ କରନ୍ତୁ।",
+        bagTitle: "ଡାକ୍ତରଖାନା ବ୍ୟାଗ୍ ଓ Insurance ତାଲିକା",
+        bagSub: "ପ୍ୟାକ୍ କରିବା ସମୟରେ ଟିକ୍ କରନ୍ତୁ। ଆପେ ସେଭ୍ ହେବ।",
+        progLabel: "ଅଗ୍ରଗତି",
+        icuTitle: "ICU ରାଉଣ୍ଡରେ ପଚାରିବାକୁ ଥିବା 5ଟି ପ୍ରଶ୍ନ",
+        icuSub: "ଡାକ୍ତରଙ୍କ ସହ କଥା ହେବା ସମୟରେ ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ।",
+        logTitle: "ଦୈନିକ ପରିବାର ଅପଡେଟ୍ ଡାଏରୀ",
+        logSub: "ସମସ୍ତଙ୍କ ସୂଚନା ପାଇଁ ଆଜିର ଅପଡେଟ୍ ଲେଖି ରଖନ୍ତୁ।",
+        glossaryTitle: "ସରଳ ICU ଶବ୍ଦକୋଷ",
+        glossarySub: "ସାଧାରଣ ICU ଶବ୍ଦର ସହଜ ଅର୍ଥ।",
+        aiTitle: "ସୁରକ୍ଷିତ AI ପ୍ରମ୍ପ୍ଟ",
+        aiSub: "AI ରେ ପେଷ୍ଟ କରିବା ପୂର୍ବରୁ ନାମ, ଫୋନ୍ ଓ ହସ୍ପିଟାଲ୍ ID ହଟାନ୍ତୁ।",
+        questions: [
+          "ବର୍ତ୍ତମାନ ମୁଖ୍ୟ ସମସ୍ୟା କ'ଣ? ସରଳ ଭାବରେ କହିବେ କି?",
+          "ଗତକାଲି ତୁଳନାରେ ଅବସ୍ଥା ସ୍ଥିର ଅଛି, ଭଲ ହେଉଛି ନା ଖରାପ ହେଉଛି?",
+          "ଆସନ୍ତା 24 ଘଣ୍ଟାର ଲକ୍ଷ୍ୟ ଓ ମୁଖ୍ୟ ପରୀକ୍ଷା କ'ଣ?",
+          "କୌଣସି ଜରୁରୀ ନିଷ୍ପତ୍ତି କିମ୍ବା ସମ୍ମତି ଫର୍ମ ବୁଝିବା ଦରକାର କି?",
+          "ଆଜି ପରିବାର କିପରି ସାହାଯ୍ୟ କରିପାରିବ?"
+        ],
+        groups: [
+          { t: "କାଗଜପତ୍ର", i: ["ରୋଗୀ ଓ ସହାୟକଙ୍କ ଫଟୋ ID / ପାସପୋର୍ଟ", "ଗତ 3 ମାସର ପ୍ରେସକ୍ରିପସନ୍", "ନିକଟତମ ରକ୍ତ ପରୀକ୍ଷା, ECG, ସ୍କାନ୍", "ପୁରୁଣା ଡିସଚାର୍ଜ ସାରାଂଶ", "ଷ୍ଟେଣ୍ଟ / ପେସମେକର୍ କାର୍ଡ"] },
+          { t: "ଚିକିତ୍ସା ସାମଗ୍ରୀ", i: ["ବର୍ତ୍ତମାନର ଔଷଧ (BP, ସୁଗାର, ବ୍ଲଡ୍ ଥିନର୍)", "ଆଲର୍ଜି ତାଲିକା", "ଇନହେଲର୍, ଗ୍ଲୁକୋମିଟର୍, ଚଷମା, ଶ୍ରବଣ ଯନ୍ତ୍ର"] },
+          { t: "ବୀମା ଓ ବିଲ୍", i: ["ବୀମା କାର୍ଡ କିମ୍ବା ପଲିସି ନମ୍ବର", "କମ୍ପାନୀ ବୀମା ବିବରଣୀ (ଥିଲେ)", "କଭରେଜ୍ ସୀମା ଓ କୋ-ପେ ଯାଞ୍ଚ କରନ୍ତୁ", "ପୂର୍ବ ଅନୁମତି ଦରକାର କି ବିଲିଂ ଡେସ୍କରେ ପଚାରନ୍ତୁ", "ID କପି ଓ ରସିଦ୍ ରଖନ୍ତୁ"] },
+          { t: "ଆବଶ୍ୟକ ସାମଗ୍ରୀ", i: ["ଫୋନ୍ ଚାର୍ଜର୍ ଓ ପାୱାର୍ ବ୍ୟାଙ୍କ", "ଅତିରିକ୍ତ ପୋଷାକ, ଶାଲ, ଚପଲ", "ଅଳ୍ପ ନଗଦ + କାର୍ଡ", "ନୋଟବୁକ୍, କଲମ ଓ ପାଣି ବୋତଲ"] }
+        ]
+      }
+    };
+
+    Object.assign(I18N, {"es": {"emergency": "<strong>¿Emergencia?</strong> Llame a una ambulancia o vaya primero a urgencias.", "title": "Guía familiar de urgencias y UCI", "summaryTitle": "Ficha del paciente", "summarySub": "Complétela una vez y cópiela o compártala con el equipo de urgencias o UCI. Se guarda solo en su teléfono.", "contactsTitle": "📞 Contactos de emergencia", "contactsSub": "Guarde médico, familia, hospital y seguro para llamar con un toque.", "bagTitle": "Bolsa para el hospital y seguro", "bagSub": "Marque lo que vaya preparando. Se guarda automáticamente.", "progLabel": "Progreso", "icuTitle": "5 preguntas para la visita diaria en la UCI", "icuSub": "Téngalas listas al hablar con el equipo de la UCI.", "logTitle": "Diario familiar de novedades", "logSub": "Anote las novedades de hoy para informar a los familiares.", "glossaryTitle": "Glosario sencillo de la UCI", "glossarySub": "Explicaciones simples de palabras comunes.", "aiTitle": "50 indicaciones seguras para IA", "aiSub": "Quite nombre, teléfono e identificación del hospital antes de pegar informes en una IA.", "nav": {"home": "Inicio", "checklist": "Lista", "icu": "UCI", "more": "Más"}, "questions": ["En palabras sencillas, ¿cuál es el principal problema ahora?", "¿Está estable, mejor o peor que ayer?", "¿Cuáles son los objetivos o pruebas para las próximas 24 horas?", "¿Hay decisiones o consentimientos urgentes que debamos entender?", "¿Cómo puede ayudar hoy la familia?"], "groups": [{"t": "Documentos", "i": ["Identificación o pasaporte del paciente y acompañante", "Recetas de los últimos 3 meses", "Análisis, ECG y estudios de imagen recientes", "Informes de alta anteriores", "Tarjetas de stent, marcapasos o implantes"]}, {"t": "Artículos médicos", "i": ["Medicamentos actuales", "Lista de alergias por escrito", "Inhaladores, glucómetro, gafas, audífonos"]}, {"t": "Seguro y facturación", "i": ["Tarjeta o póliza del seguro", "Seguro de la empresa (si lo hay)", "Revisar cobertura, copago y exclusiones", "Preguntar si se necesita autorización previa", "Guardar copias de identificación y recibos"]}, {"t": "Logística", "i": ["Cargador y batería externa", "Ropa, pantuflas y artículos de aseo", "Algo de efectivo y tarjeta bancaria", "Libreta, bolígrafo y botella de agua"]}], "ui": {"title": "🚨 Señales de alarma: llame a emergencias", "sub": "Si aparece alguna, llame de inmediato. La lista no está completa. Si le preocupa, llame.", "cpr": "Si no respira con normalidad: llame, active el altavoz y siga las instrucciones de RCP del operador.", "install": "📲 Añadir a la pantalla de inicio", "privacy": "Al copiar o enviar por WhatsApp, estos datos y contactos salen de su teléfono.", "copy": "Copiar", "print": "Imprimir", "flags": ["No respira o solo jadea", "No responde o no se le puede despertar", "Dificultad grave para respirar, o labios azules o grises", "Dolor u opresión en el pecho, sobre todo con sudor o falta de aire", "Caída repentina de la cara, debilidad en brazo o pierna, o problemas para hablar o ver", "Convulsión de más de 5 minutos o convulsiones repetidas", "Sangrado abundante que no se detiene con presión firme", "Hinchazón de labios, lengua o garganta, o alergia grave repentina", "Fiebre o infección con confusión, respiración rápida o piel fría y moteada", "Golpe fuerte en la cabeza, o caída con somnolencia o vómitos", "Intoxicación, sobredosis o mordedura de serpiente"], "labels": ["Nombre del paciente", "Edad / sexo", "Grupo sanguíneo", "Peso", "Enfermedades conocidas", "⚠️ Anticoagulantes / insulina / corticoides", "Otros medicamentos", "Alergias", "Inicio de síntomas / última vez normal"]}}, "fr": {"emergency": "<strong>Urgence ?</strong> Appelez une ambulance ou allez d'abord aux urgences.", "title": "Guide familial urgences et réanimation", "summaryTitle": "Fiche de transmission du patient", "summarySub": "Remplissez-la une fois, puis copiez-la ou partagez-la avec l'équipe. Elle reste sur votre téléphone.", "contactsTitle": "📞 Contacts d'urgence", "contactsSub": "Enregistrez médecin, famille, hôpital et assurance pour appeler d'un geste.", "bagTitle": "Sac d'hôpital et assurance", "bagSub": "Cochez au fur et à mesure. Enregistrement automatique.", "progLabel": "Progression", "icuTitle": "5 questions pour la visite quotidienne en réanimation", "icuSub": "Gardez-les prêtes pour parler à l'équipe.", "logTitle": "Journal familial des nouvelles", "logSub": "Notez les nouvelles du jour pour informer les proches.", "glossaryTitle": "Glossaire simple de réanimation", "glossarySub": "Explications simples des mots courants.", "aiTitle": "50 requêtes IA prudentes", "aiSub": "Retirez nom, téléphone et numéro de dossier avant de coller un compte rendu dans une IA.", "nav": {"home": "Accueil", "checklist": "Liste", "icu": "Réa", "more": "Plus"}, "questions": ["En termes simples, quel est le problème principal actuellement ?", "Son état est-il stable, meilleur ou moins bon qu'hier ?", "Quels sont les objectifs ou examens des prochaines 24 heures ?", "Y a-t-il des décisions ou des consentements urgents à comprendre ?", "Comment la famille peut-elle aider aujourd'hui ?"], "groups": [{"t": "Documents", "i": ["Pièce d'identité ou passeport du patient et de l'accompagnant", "Ordonnances des 3 derniers mois", "Analyses, ECG et imagerie récents", "Comptes rendus de sortie précédents", "Cartes de stent, pacemaker ou implant"]}, {"t": "Matériel médical", "i": ["Médicaments actuels", "Liste écrite des allergies", "Inhalateurs, lecteur de glycémie, lunettes, appareil auditif"]}, {"t": "Assurance et facturation", "i": ["Carte ou contrat d'assurance", "Assurance de l'employeur (le cas échéant)", "Vérifier la couverture, le reste à charge et les exclusions", "Demander si un accord préalable est nécessaire", "Garder copies d'identité et reçus"]}, {"t": "Organisation", "i": ["Chargeur et batterie externe", "Vêtements, chaussons, trousse de toilette", "Un peu d'espèces et carte bancaire", "Carnet, stylo et bouteille d'eau"]}], "ui": {"title": "🚨 Signes d'alerte : appelez les secours", "sub": "Si l'un d'eux est présent, appelez immédiatement. Liste non exhaustive. En cas d'inquiétude, appelez.", "cpr": "Ne respire pas normalement : appelez, mettez le haut-parleur et suivez les consignes de réanimation du régulateur.", "install": "📲 Ajouter à l'écran d'accueil", "privacy": "Copier ou envoyer par WhatsApp transmet ces données et contacts hors de votre téléphone.", "copy": "Copier", "print": "Imprimer", "flags": ["Ne respire pas ou respire par à-coups", "Ne réagit pas ou impossible à réveiller", "Grande difficulté à respirer, ou lèvres bleues ou grises", "Douleur ou oppression thoracique, surtout avec sueurs ou essoufflement", "Visage qui s'affaisse, faiblesse d'un bras ou d'une jambe, trouble de la parole ou de la vue, d'apparition soudaine", "Convulsion de plus de 5 minutes ou convulsions répétées", "Saignement abondant qui ne s'arrête pas avec une pression ferme", "Gonflement des lèvres, de la langue ou de la gorge, ou allergie grave soudaine", "Fièvre ou infection avec confusion, respiration rapide ou peau froide et marbrée", "Traumatisme crânien grave, ou chute avec somnolence ou vomissements", "Intoxication, surdose ou morsure de serpent"], "labels": ["Nom du patient", "Âge / sexe", "Groupe sanguin", "Poids", "Maladies connues", "⚠️ Anticoagulants / insuline / corticoïdes", "Autres médicaments", "Allergies", "Début des symptômes / dernière fois normal"]}}, "pt": {"emergency": "<strong>Emergência?</strong> Chame uma ambulância ou vá primeiro ao pronto-socorro.", "title": "Guia familiar de emergência e UTI", "summaryTitle": "Ficha do paciente", "summarySub": "Preencha uma vez e copie ou compartilhe com a equipe. Fica salva apenas no seu telefone.", "contactsTitle": "📞 Contatos de emergência", "contactsSub": "Salve médico, família, hospital e seguro para ligar com um toque.", "bagTitle": "Bolsa do hospital e seguro", "bagSub": "Marque os itens ao separar. Salvo automaticamente.", "progLabel": "Progresso", "icuTitle": "5 perguntas para a visita diária na UTI", "icuSub": "Tenha-as à mão ao falar com a equipe.", "logTitle": "Diário de notícias da família", "logSub": "Anote as notícias de hoje para informar os parentes.", "glossaryTitle": "Glossário simples da UTI", "glossarySub": "Explicações simples de palavras comuns.", "aiTitle": "50 comandos seguros para IA", "aiSub": "Remova nome, telefone e número do prontuário antes de colar laudos em uma IA.", "nav": {"home": "Início", "checklist": "Lista", "icu": "UTI", "more": "Mais"}, "questions": ["Em palavras simples, qual é o principal problema agora?", "O quadro está estável, melhor ou pior do que ontem?", "Quais são as metas ou exames das próximas 24 horas?", "Há decisões ou termos de consentimento urgentes que precisamos entender?", "Como a família pode ajudar hoje?"], "groups": [{"t": "Documentos", "i": ["Documento de identidade ou passaporte do paciente e acompanhante", "Receitas dos últimos 3 meses", "Exames de sangue, ECG e imagem recentes", "Relatórios de alta anteriores", "Cartões de stent, marca-passo ou implante"]}, {"t": "Itens médicos", "i": ["Medicamentos em uso", "Lista de alergias por escrito", "Inaladores, glicosímetro, óculos, aparelho auditivo"]}, {"t": "Seguro e pagamento", "i": ["Cartão ou apólice do seguro ou plano", "Plano da empresa (se houver)", "Verificar cobertura, coparticipação e exclusões", "Perguntar se é preciso autorização prévia", "Guardar cópias de documentos e recibos"]}, {"t": "Logística", "i": ["Carregador e bateria externa", "Roupas, chinelos e itens de higiene", "Um pouco de dinheiro e cartão", "Caderno, caneta e garrafa de água"]}], "ui": {"title": "🚨 Sinais de alerta: ligue para a emergência", "sub": "Se houver algum deles, ligue imediatamente. A lista não é completa. Na dúvida, ligue.", "cpr": "Não respira normalmente: ligue, ative o viva-voz e siga as instruções de RCP do atendente.", "install": "📲 Adicionar à tela inicial", "privacy": "Copiar ou enviar pelo WhatsApp leva estes dados e contatos para fora do telefone.", "copy": "Copiar", "print": "Imprimir", "flags": ["Não respira ou apenas tem suspiros ofegantes", "Não responde ou não acorda", "Muita dificuldade para respirar, ou lábios azulados ou acinzentados", "Dor ou aperto no peito, especialmente com suor ou falta de ar", "Rosto caído, fraqueza em braço ou perna, problema na fala ou visão, de início súbito", "Convulsão com mais de 5 minutos ou convulsões repetidas", "Sangramento intenso que não para com pressão firme", "Inchaço de lábios, língua ou garganta, ou alergia grave súbita", "Febre ou infecção com confusão, respiração rápida ou pele fria e manchada", "Pancada forte na cabeça, ou queda com sonolência ou vômitos", "Envenenamento, overdose ou picada de cobra"], "labels": ["Nome do paciente", "Idade / sexo", "Tipo sanguíneo", "Peso", "Doenças conhecidas", "⚠️ Anticoagulantes / insulina / corticoides", "Outros medicamentos", "Alergias", "Início dos sintomas / última vez normal"]}}, "ar": {"emergency": "<strong>حالة طارئة؟</strong> اتصل بالإسعاف أو توجه إلى الطوارئ أولاً.", "title": "دليل الأسرة للطوارئ والعناية المركزة", "summaryTitle": "بطاقة بيانات المريض", "summarySub": "املأها مرة واحدة ثم انسخها أو شاركها مع الفريق الطبي. تُحفظ على هاتفك فقط.", "contactsTitle": "📞 جهات اتصال الطوارئ", "contactsSub": "احفظ أرقام الطبيب والأسرة والمستشفى والتأمين للاتصال بلمسة.", "bagTitle": "حقيبة المستشفى والتأمين", "bagSub": "ضع علامة على ما جهزته. يتم الحفظ تلقائياً.", "progLabel": "التقدم", "icuTitle": "5 أسئلة للجولة اليومية في العناية المركزة", "icuSub": "جهزها عند التحدث مع الفريق الطبي.", "logTitle": "سجل مستجدات الأسرة", "logSub": "دوّن مستجدات اليوم ليبقى الأقارب على علم.", "glossaryTitle": "قاموس مبسط للعناية المركزة", "glossarySub": "شرح بسيط للمصطلحات الشائعة.", "aiTitle": "50 صيغة آمنة للذكاء الاصطناعي", "aiSub": "احذف الاسم والهاتف ورقم الملف قبل لصق التقارير في أي تطبيق ذكاء اصطناعي.", "nav": {"home": "الرئيسية", "checklist": "القائمة", "icu": "العناية", "more": "المزيد"}, "questions": ["ما المشكلة الرئيسية الآن بكلمات بسيطة؟", "هل الحالة مستقرة أم تحسنت أم ساءت مقارنة بالأمس؟", "ما أهداف أو فحوصات الأربع والعشرين ساعة القادمة؟", "هل هناك قرارات أو نماذج موافقة عاجلة يجب أن نفهمها؟", "كيف يمكن للأسرة أن تساعد اليوم؟"], "groups": [{"t": "الوثائق", "i": ["هوية أو جواز سفر المريض والمرافق", "وصفات آخر 3 أشهر", "تحاليل الدم وتخطيط القلب والأشعة الحديثة", "تقارير الخروج السابقة", "بطاقات الدعامة أو منظم القلب أو الغرسات"]}, {"t": "مستلزمات طبية", "i": ["الأدوية الحالية", "قائمة مكتوبة بالحساسية", "البخاخات وجهاز السكر والنظارة وسماعة الأذن"]}, {"t": "التأمين والفواتير", "i": ["بطاقة أو وثيقة التأمين", "تأمين جهة العمل (إن وجد)", "مراجعة التغطية ونسبة التحمل والاستثناءات", "السؤال عن الحاجة إلى موافقة مسبقة", "الاحتفاظ بنسخ الهوية والإيصالات"]}, {"t": "الترتيبات", "i": ["شاحن وبطارية متنقلة", "ملابس ونعال وأدوات نظافة", "بعض النقود وبطاقة مصرفية", "دفتر وقلم وزجاجة ماء"]}], "ui": {"title": "🚨 علامات الخطر: اتصل بالطوارئ فوراً", "sub": "إذا ظهرت أي منها فاتصل فوراً. القائمة ليست شاملة. إذا كنت قلقاً فاتصل.", "cpr": "إذا كان لا يتنفس بشكل طبيعي: اتصل وشغّل مكبر الصوت واتبع تعليمات الإنعاش من موظف الطوارئ.", "install": "📲 إضافة إلى الشاشة الرئيسية", "privacy": "النسخ أو الإرسال عبر واتساب ينقل هذه البيانات وجهات الاتصال خارج هاتفك.", "copy": "نسخ", "print": "طباعة", "flags": ["لا يتنفس أو يلهث فقط", "لا يستجيب أو لا يمكن إيقاظه", "صعوبة شديدة في التنفس، أو ازرقاق أو شحوب رمادي في الشفتين", "ألم أو ضغط في الصدر، خاصة مع التعرق أو ضيق النفس", "تدلٍّ مفاجئ في الوجه، أو ضعف في ذراع أو ساق، أو اضطراب في الكلام أو الرؤية", "تشنج يستمر أكثر من 5 دقائق أو تشنجات متكررة", "نزيف شديد لا يتوقف بالضغط القوي", "تورم الشفتين أو اللسان أو الحلق، أو حساسية شديدة مفاجئة", "حمى أو عدوى مع تشوش ذهني أو تنفس سريع أو جلد بارد مبقع", "إصابة شديدة في الرأس، أو سقوط يتبعه نعاس أو قيء", "تسمم أو جرعة زائدة أو لدغة أفعى"], "labels": ["اسم المريض", "العمر / الجنس", "فصيلة الدم", "الوزن", "الأمراض المعروفة", "⚠️ مميعات الدم / الإنسولين / الكورتيزون", "أدوية أخرى", "الحساسية", "بداية الأعراض / آخر وقت كان فيه طبيعياً"]}}, "zh": {"emergency": "<strong>紧急情况？</strong>请先呼叫救护车或前往急诊。", "title": "家庭急救与ICU指南", "summaryTitle": "患者交接卡", "summarySub": "填写一次，即可复制或分享给急诊或ICU团队。信息仅保存在您的手机上。", "contactsTitle": "📞 紧急联系人", "contactsSub": "保存医生、家人、医院和保险电话，一键拨打。", "bagTitle": "住院物品与保险清单", "bagSub": "准备好一项就勾选一项，自动保存。", "progLabel": "进度", "icuTitle": "ICU每日查房的5个问题", "icuSub": "与ICU团队交谈时请备好。", "logTitle": "家庭病情记录", "logSub": "记录今天的情况，让亲属都清楚了解。", "glossaryTitle": "通俗ICU词汇表", "glossarySub": "常见ICU词语的简单解释。", "aiTitle": "50条安全的AI提问", "aiSub": "把报告粘贴到AI应用前，请删除姓名、电话和病历号。", "nav": {"home": "首页", "checklist": "清单", "icu": "ICU", "more": "更多"}, "questions": ["用简单的话说，现在最主要的问题是什么？", "和昨天相比，病情是稳定、好转还是恶化？", "未来24小时的目标或主要检查是什么？", "有没有需要我们理解的紧急决定或知情同意书？", "今天家属可以做些什么？"], "groups": [{"t": "证件资料", "i": ["患者和陪护人的身份证或护照", "近3个月的处方", "近期血液检查、心电图和影像报告", "既往出院小结", "支架、起搏器或植入物卡"]}, {"t": "医疗用品", "i": ["目前服用的药物", "书面过敏清单", "吸入器、血糖仪、眼镜、助听器"]}, {"t": "保险与费用", "i": ["保险卡或保单号", "单位保险信息（如有）", "确认保障范围、自付比例和免责条款", "向收费处询问是否需要预先批准", "保存证件复印件和所有收据"]}, {"t": "生活安排", "i": ["手机充电器和充电宝", "换洗衣物、拖鞋、洗漱用品", "少量现金和银行卡", "笔记本、笔和水杯"]}], "ui": {"title": "🚨 危险信号：立即呼叫急救", "sub": "出现任何一项，请立即呼叫。此清单并不完整，如有担心请呼叫。", "cpr": "呼吸不正常时：拨打急救电话，打开免提，按照调度员指导进行心肺复苏。", "install": "📲 添加到主屏幕", "privacy": "复制或通过WhatsApp发送会将这些信息和联系人传出您的手机。", "copy": "复制", "print": "打印", "flags": ["没有呼吸或仅有喘息样呼吸", "没有反应或无法唤醒", "严重呼吸困难，或嘴唇发紫、发灰", "胸痛或胸闷，尤其伴出汗或气短", "突然口角歪斜、手臂或腿无力、说话或视物困难", "抽搐超过5分钟或反复抽搐", "大量出血，用力按压仍不止", "嘴唇、舌头或喉咙肿胀，或突发严重过敏", "发热或感染伴意识模糊、呼吸急促或皮肤湿冷花斑", "严重头部受伤，或跌倒后嗜睡、呕吐", "中毒、药物过量或毒蛇咬伤"], "labels": ["患者姓名", "年龄 / 性别", "血型", "体重", "已知疾病", "⚠️ 抗凝/抗血小板药、胰岛素、激素", "其他日常用药", "过敏史", "发病时间 / 最后正常时间"]}}, "ru": {"emergency": "<strong>Экстренная ситуация?</strong> Сначала вызовите скорую или поезжайте в приёмный покой.", "title": "Семейный гид: неотложная помощь и реанимация", "summaryTitle": "Карточка пациента", "summarySub": "Заполните один раз, затем скопируйте или отправьте врачам. Данные хранятся только в вашем телефоне.", "contactsTitle": "📞 Экстренные контакты", "contactsSub": "Сохраните номера врача, родных, больницы и страховой.", "bagTitle": "Сумка в больницу и страховка", "bagSub": "Отмечайте собранное. Сохраняется автоматически.", "progLabel": "Готовность", "icuTitle": "5 вопросов на ежедневном обходе в реанимации", "icuSub": "Подготовьте их к разговору с врачами.", "logTitle": "Семейный дневник новостей", "logSub": "Записывайте новости дня, чтобы родные были в курсе.", "glossaryTitle": "Простой словарь реанимации", "glossarySub": "Простые объяснения частых терминов.", "aiTitle": "50 безопасных запросов к ИИ", "aiSub": "Перед вставкой заключений в ИИ удалите имя, телефон и номер истории болезни.", "nav": {"home": "Главная", "checklist": "Список", "icu": "Реанимация", "more": "Ещё"}, "questions": ["Какая сейчас главная проблема, простыми словами?", "Состояние стабильное, лучше или хуже, чем вчера?", "Какие цели и обследования запланированы на ближайшие 24 часа?", "Есть ли срочные решения или согласия, которые нам нужно понять?", "Чем семья может помочь сегодня?"], "groups": [{"t": "Документы", "i": ["Удостоверение личности или паспорт пациента и сопровождающего", "Рецепты за последние 3 месяца", "Свежие анализы крови, ЭКГ и снимки", "Прежние выписки", "Карты стента, кардиостимулятора или имплантов"]}, {"t": "Медицинское", "i": ["Принимаемые лекарства", "Письменный список аллергий", "Ингаляторы, глюкометр, очки, слуховой аппарат"]}, {"t": "Страховка и оплата", "i": ["Страховой полис или карта", "Страховка от работодателя (если есть)", "Проверить покрытие, доплату и исключения", "Узнать, нужно ли предварительное согласование", "Хранить копии документов и чеки"]}, {"t": "Быт", "i": ["Зарядка и внешний аккумулятор", "Одежда, тапочки, средства гигиены", "Немного наличных и банковская карта", "Блокнот, ручка и бутылка воды"]}], "ui": {"title": "🚨 Тревожные признаки: вызывайте скорую", "sub": "При любом из них звоните сразу. Список неполный. Если тревожно, звоните.", "cpr": "Не дышит нормально: позвоните, включите громкую связь и выполняйте указания диспетчера по СЛР.", "install": "📲 Добавить на главный экран", "privacy": "При копировании или отправке в WhatsApp эти данные и контакты покидают телефон.", "copy": "Копировать", "print": "Печать", "flags": ["Не дышит или только судорожно хватает воздух", "Не отвечает или не просыпается", "Сильное затруднение дыхания, синие или серые губы", "Боль или давление в груди, особенно с потливостью или одышкой", "Внезапно перекосило лицо, ослабла рука или нога, нарушилась речь или зрение", "Судороги дольше 5 минут или повторные приступы", "Сильное кровотечение, не останавливающееся при крепком нажатии", "Отёк губ, языка или горла, внезапная тяжёлая аллергия", "Жар или инфекция со спутанностью, частым дыханием или холодной пятнистой кожей", "Серьёзная травма головы, падение с сонливостью или рвотой", "Отравление, передозировка или укус змеи"], "labels": ["Имя пациента", "Возраст / пол", "Группа крови", "Вес", "Известные заболевания", "⚠️ Разжижающие кровь / инсулин / стероиды", "Другие лекарства", "Аллергии", "Начало симптомов / когда был в норме"]}}});
+
+    function uiNodes() {
+      const s = [...document.querySelectorAll("#handover-card label")];
+      const warn = document.getElementById("warn-box");
+      return [warn.querySelector("summary"), ...warn.querySelectorAll("p"), ...warn.querySelectorAll("li"),
+        document.getElementById("install-btn"), document.getElementById("privacy-note"),
+        document.getElementById("copy-summary-btn"), document.getElementById("print-btn"), ...s];
+    }
+    let englishUI = null;
+    function applyUI(ui) {
+      const nodes = uiNodes();
+      englishUI = englishUI || nodes.map(n => n.textContent);
+      const text = ui ? [ui.title, ui.sub, ui.cpr, ...ui.flags, ui.install, ui.privacy, ui.copy, ui.print, ...ui.labels] : englishUI;
+      nodes.forEach((n, i) => n.textContent = text[i]);
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    }
+
+    const GLOSSARY = [
+      { term: "Ventilator", desc: "A breathing machine that helps move air in and out of the lungs when a person cannot breathe strongly enough on their own." },
+      { term: "Intubation", desc: "Placing a soft breathing tube into the windpipe so oxygen can safely reach the lungs." },
+      { term: "SpO₂ (Oxygen Level)", desc: "Finger clip reading showing oxygen in the blood. Usually 95–100% is normal unless your doctor sets another target." },
+      { term: "FiO₂", desc: "Percentage of oxygen being delivered. Room air is 21%; higher values mean extra oxygen support." },
+      { term: "Central Line", desc: "A secure IV tube placed into a larger vein so strong medicines and fluids can be given safely." },
+      { term: "Vasopressors", desc: "Strong ICU medicines used to raise dangerously low blood pressure and protect vital organs." },
+      { term: "Sepsis", desc: "A serious body response to infection treated with urgent antibiotics, fluids, and close monitoring." },
+      { term: "Dialysis / CRRT", desc: "A machine that temporarily cleans waste and extra fluid from the blood when kidneys need support." },
+      { term: "DNR / Advance Care", desc: "A thoughtful discussion matching treatments to the patient’s own wishes and comfort during severe illness." }
+    ];
+
+    const EXTRA_ICU_QUESTIONS = [
+      {
+        group: "Day 1 & Admission",
+        items: [
+          "What are the exact tests happening today, and when will results be ready?",
+          "Which organs are currently affected and which ones are working well?",
+          "Who is the main treating specialist, and what is the best time for daily family updates?",
+          "Are any of the patient's regular home medicines stopped or changed right now?"
+        ]
+      },
+      {
+        group: "Life Support & Procedures",
+        items: [
+          "If a ventilator, central line, or dialysis is needed, why is it needed and for how long might it continue?",
+          "Is the patient in pain, sedated, or able to hear and recognize family voices?",
+          "What signs will tell us when it is safe to step down oxygen, BP support, or sedation?",
+          "Are there any risks we should watch for during the planned procedure today?"
+        ]
+      },
+      {
+        group: "Infections, Nutrition & Comfort",
+        items: [
+          "Is there any active infection, and is the current antibiotic plan working?",
+          "How is the patient getting nutrition and fluids (mouth, feeding tube, or IV)?",
+          "Can family members bring anything helpful or visit safely during permitted hours?",
+          "When can gentle physiotherapy or sitting up begin to prevent weakness?"
+        ]
+      },
+      {
+        group: "Stepping Down & Going Home",
+        items: [
+          "What milestones must happen before moving from ICU to a regular ward?",
+          "What new equipment, home nursing, or follow-up visits might we need after discharge?",
+          "Which warning signs mean we should come back to the emergency room immediately?"
+        ]
+      }
+    ];
+
+    const AI_PROMPT_GROUPS = [
+      {
+        group: "1. Hospital & ICU Updates (Prompts 1–10)",
+        items: [
+          { t: "1. Turn Rough Notes Into a Family Summary", p: "Rewrite these rough ICU doctor update notes into a calm, clear 4-line WhatsApp message for our relatives without medical jargon or panic: [paste notes]" },
+          { t: "2. Prepare Tomorrow's ICU Round Questions", p: "Based on today's update [paste notes], give me 5 respectful, focused questions to ask the ICU doctor tomorrow morning." },
+          { t: "3. Explain an ICU Word Simply", p: "Explain the medical term '[term]' in 3 short sentences for a family member with no medical background, plus 1 question to ask the doctor about it." },
+          { t: "4. Track Progress Over Days", p: "Here are my daily ICU notes from Day 1 to Day [X]: [paste notes]. Summarize what is improving, what is unchanged, and what questions remain unanswered." },
+          { t: "5. Translate Doctor Notes to Regional Language", p: "Translate this medical update accurately into simple [your language] while keeping medicine names in English: [paste notes]" },
+          { t: "6. Understand Why a Specialist Was Called", p: "Our ICU team has called a [specialist type, e.g., nephrologist/cardiologist]. Explain in plain words what they typically help evaluate in the ICU and 3 questions we can ask them." },
+          { t: "7. Questions About Ventilator Support", p: "My relative is on a ventilator for [condition]. Give me 5 gentle, practical questions to ask the critical care team about comfort, progress, and weaning." },
+          { t: "8. Questions About Low Blood Pressure / Vasopressors", p: "The doctor mentioned blood pressure support medicines (vasopressors). Explain generally what they do and 4 questions I should ask about trends and next steps." },
+          { t: "9. Keep Relatives Aligned Without Confusion", p: "Write a polite WhatsApp message asking extended family to wait for our single daily evening update after doctor rounds, so attendants can focus on the patient." },
+          { t: "10. Prepare for a Second Opinion Call", p: "Organize these medical facts into a crisp 1-minute briefing for a second-opinion doctor call: [paste anonymized details]." }
+        ]
+      },
+      {
+        group: "2. Understanding Reports & Scans (Prompts 11–20)",
+        items: [
+          { t: "11. Plain-English Blood Report Overview", p: "Explain what each abnormal value in this blood report generally measures in everyday words, and list 3 questions for our doctor. Do not diagnose: [paste values without name/ID]" },
+          { t: "12. Compare Yesterday vs. Today's Labs", p: "Compare these two sets of lab numbers (Day A vs Day B) and highlight which values moved up, down, or stayed similar, with neutral questions for the doctor: [paste values]" },
+          { t: "13. Explain a Chest X-Ray Summary", p: "Explain the wording of this chest X-ray impression in simple English for a family member, noting what words are reassuring vs. worth asking the doctor about: [paste text without ID]" },
+          { t: "14. Explain a CT / MRI Report Impression", p: "Break down this CT/MRI report conclusion line by line into plain language without diagnosing, and list 4 questions for the specialist: [paste text without ID]" },
+          { t: "15. Explain an ECG Summary", p: "Translate the summary text of this ECG report into simple words and list 3 questions to confirm with the treating physician: [paste text without ID]" },
+          { t: "16. Explain an Echocardiogram (Echo) Report", p: "Explain what 'EF (ejection fraction)', valve findings, and chamber sizes in this echo summary generally mean in everyday language: [paste text without ID]" },
+          { t: "17. Understand a Urine / Culture Report", p: "Explain this culture/sensitivity report simply—what was found, and what questions to ask about targeted antibiotics: [paste text without ID]" },
+          { t: "18. Understand ABG (Arterial Blood Gas) Terms", p: "Explain in simple terms what pH, pCO2, pO2, and bicarbonate tell doctors about breathing and oxygen balance, without interpreting a diagnosis." },
+          { t: "19. Explain Kidney Test Markers", p: "Explain what creatinine, urea, eGFR, and electrolytes (sodium, potassium) generally indicate and why ICU teams track them daily." },
+          { t: "20. Explain Liver Test Markers", p: "Explain in plain language what bilirubin, SGOT/AST, SGPT/ALT, and albumin measure in a liver function test." }
+        ]
+      },
+      {
+        group: "3. Medicines & Safety Checks (Prompts 21–30)",
+        items: [
+          { t: "21. Build a Clean Medicine Table", p: "Turn this list of daily medicines into a clear table with columns: Medicine Name, Common Purpose, Timing Question to Verify with Doctor: [paste list]" },
+          { t: "22. Flag High-Alert Medicines", p: "From this medicine list, highlight which ones are blood thinners, insulin/sugar drugs, steroids, or blood pressure drugs so I can flag them clearly to ER doctors: [paste list]" },
+          { t: "23. Create a Fridge-Friendly Medicine Chart", p: "Format this prescription schedule into a simple Morning / Afternoon / Night chart suitable for printing and taping to our kitchen fridge: [paste schedule]" },
+          { t: "24. Check Questions About Side Effects", p: "What are the most common side effects and warning signs I should ask our doctor/pharmacist about for [medicine name]?" },
+          { t: "25. Food & Timing Verification List", p: "Which of these medicines should I confirm with the pharmacist about taking before vs. after food, or spacing apart? [paste list]" },
+          { t: "26. Missing a Dose — What to Ask", p: "Write 3 quick safety questions to ask our doctor about what to do if a parent accidentally misses a dose of [medicine name]." },
+          { t: "27. Antibiotic Course Questions", p: "Our doctor started [antibiotic]. List 4 smart questions to ask about duration, fever improvement, side effects, and stopping rules." },
+          { t: "28. Insulin & Sugar Monitoring Questions", p: "List practical questions a family should ask before taking a patient home on insulin (targets, low-sugar signs, storage, and timing)." },
+          { t: "29. Blood Thinner Safety Checklist", p: "List the everyday bleeding warning signs and surgery/dental precautions a family should verify with the doctor for someone on a blood thinner." },
+          { t: "30. Avoid Double-Dosing (Brand vs Generic)", p: "Here are two prescription sheets from different doctors: [paste names/salts]. Point out any possible overlapping active ingredients so I can verify with our doctor before giving both." }
+        ]
+      },
+      {
+        group: "4. Surgeries, Procedures & Decisions (Prompts 31–40)",
+        items: [
+          { t: "31. Pre-Surgery 7-Question Checklist", p: "My relative is advised [surgery/procedure]. Give me the top 7 practical questions to ask the surgeon about benefits, risks, alternatives, anesthesia, and recovery." },
+          { t: "32. Understand a Consent Form Before Signing", p: "Explain the medical terms in this consent summary in plain language and flag the 3 key points we should clarify with the doctor before signing: [paste text without ID]" },
+          { t: "33. Tracheostomy Family Questions", p: "The ICU team discussed a tracheostomy. Explain calmly why doctors recommend it during longer ICU stays and 5 questions about speaking, eating, and home care." },
+          { t: "34. Central Line / Feeding Tube Questions", p: "Explain in simple words why a [central line / feeding tube] is used and 4 questions about comfort, infection prevention, and removal." },
+          { t: "35. Dialysis / CRRT Questions", p: "The team mentioned temporary dialysis or CRRT. Give me 5 clear questions about whether kidneys may recover, how often it runs, and side effects." },
+          { t: "36. Blood Transfusion Questions", p: "List 4 calm questions to ask the doctor when a blood or platelet transfusion is advised." },
+          { t: "37. Estimate Realistic Recovery Timeline", p: "What general recovery milestones (ICU, ward, home walking, normal diet) should we ask our specialist to expect after [procedure/illness]?" },
+          { t: "38. Understand Costs & Insurance Questions", p: "Write a clear checklist of billing and room-rent questions to ask the hospital billing or insurance desk before a planned procedure or ICU transfer." },
+          { t: "39. Aligning With Patient's Own Wishes", p: "Help our family frame a compassionate, respectful conversation with the doctor about balancing aggressive treatment versus comfort for an elderly relative." },
+          { t: "40. Fact-Check a WhatsApp Health Forward", p: "We received this health claim on WhatsApp: '[paste claim]'. Tell me neutrally whether there is real medical evidence behind it, what risks exist, and why we should verify with our doctor." }
+        ]
+      },
+      {
+        group: "5. Discharge & Home Recovery (Prompts 41–50)",
+        items: [
+          { t: "41. Complete Discharge Summary Breakdown", p: "Explain this discharge summary in simple [language]: (1) main diagnosis, (2) medicines & schedule, (3) red-flag return signs, (4) follow-up appointments: [paste without name/ID]" },
+          { t: "42. First-7-Days Home Care Plan", p: "Turn this discharge summary into a simple day-by-day checklist for our family during the first 7 days at home: [paste anonymized summary]" },
+          { t: "43. Red-Flag ER Return Card", p: "Based on [condition], list 5–6 clear emergency warning signs that mean our family should go straight back to the ER without waiting for morning." },
+          { t: "44. Post-ICU Weakness & Rehab Questions", p: "After an ICU stay for [condition], what physiotherapy, breathing exercises, and nutrition questions should we ask at discharge?" },
+          { t: "45. Simple Home Vital Log Template", p: "Create a compact printable daily table for tracking BP, pulse, oxygen (SpO2), sugar, temperature, and urine output at home." },
+          { t: "46. Caregiver Shift Handover Note", p: "Write a short template two family members can fill out when handing over evening/morning home-care duties for a recovering parent." },
+          { t: "47. Home Nursing Equipment Checklist", p: "For a patient going home with [oxygen / catheter / feeding tube / bedridden care], list practical setup questions to confirm with the discharge nurse." },
+          { t: "48. Diet & Hydration Questions", p: "What specific fluid limits, salt limits, protein needs, or food-texture rules should we confirm with the dietitian after [condition]?" },
+          { t: "49. Preparing for the 1-Week Follow-Up Visit", p: "Turn our home log notes [paste notes] into 5 crisp bullet points and 3 questions for our follow-up doctor appointment." },
+          { t: "50. Caring for the Caregiver", p: "Give a short, practical daily burnout-prevention checklist for family caregivers who are exhausted after a long hospital or ICU stay." }
+        ]
+      }
+    ];
+
+    const FLAT_PROMPTS = AI_PROMPT_GROUPS.flatMap(g => g.items);
+
+    let state = { lang: (navigator.language || "en").slice(0, 2), fields: {}, checks: {}, contacts: [], logs: [] };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildSummary() {
+      const v = id => (document.getElementById(id).value || "").trim();
+      const lines = [
+        "PATIENT EMERGENCY HANDOVER",
+        `Name: ${v("p-name") || "—"} | Age/Sex: ${v("p-age") || "—"}`,
+        `Blood Group: ${v("p-blood") || "Unknown"} | Weight: ${v("p-weight") || "—"}`,
+        `Conditions: ${v("p-conditions") || "—"}`,
+        `⚠️ Blood Thinners / Insulin / Steroids: ${v("p-critical") || "Not recorded"}`,
+        `Medicines: ${v("p-meds") || "—"}`,
+        `Allergies: ${v("p-allergies") || "Not recorded"}`,
+        `Started / Last Normal: ${v("p-onset") || "—"}`,
+        `Past Surgeries / ICU / Implants: ${v("p-history") || "—"}`
+      ];
+      if (state.contacts.length) {
+        lines.push("", "Contacts:");
+        state.contacts.forEach(c => lines.push(`- ${c.name} (${c.role || "Contact"}): ${c.phone}`));
+      }
+      return lines.join("\n");
+    }
+
+    function renderPreview() { document.getElementById("summary-preview").textContent = buildSummary(); }
+
+    function renderContacts() {
+      const el = document.getElementById("contacts-list");
+      if (!state.contacts.length) {
+        el.innerHTML = `<p class="sub" style="margin-bottom:10px;">No contacts saved yet.</p>`;
+        return;
+      }
+      el.innerHTML = state.contacts.map((c, i) => `
+        <div class="contact-row">
+          <div><strong>${esc(c.name)}</strong><small>${esc(c.role || "Contact")} · ${esc(c.phone)}</small></div>
+          <div style="display:flex;gap:6px;">
+            <a class="btn btn-primary btn-sm" href="tel:${esc(c.phone)}">Call</a>
+            <button class="btn btn-outline btn-sm" onclick="delContact(${i})">✕</button>
+          </div>
+        </div>`).join("");
+    }
+    window.delContact = i => { state.contacts.splice(i,1); saveState(); renderContacts(); renderPreview(); };
+
+    function renderChecklist() {
+      const t = I18N[state.lang] || I18N.en;
+      let total = 0, done = 0;
+      const box = document.getElementById("checklist-container");
+      box.innerHTML = t.groups.map((g, gi) => {
+        const items = g.i.map((txt, ii) => {
+          const k = `g${gi}_${ii}`;
+          const checked = !!state.checks[k];
+          total++; if (checked) done++;
+          return `<label class="chk ${checked ? "done" : ""}"><input type="checkbox" data-k="${k}" ${checked ? "checked" : ""}/><span>${esc(txt)}</span></label>`;
+        }).join("");
+        return `<div class="group-label">${esc(g.t)}</div>${items}`;
+      }).join("");
+      box.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          state.checks[inp.dataset.k] = inp.checked;
+          saveState(); renderChecklist();
+        });
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("prog-text").textContent = `${done} / ${total}`;
+      document.getElementById("prog-fill").style.width = pct + "%";
+    }
+
+    function renderQuestions() {
+      const t = I18N[state.lang] || I18N.en;
+      document.getElementById("questions-list").innerHTML = t.questions.map((q, i) => `
+        <div class="q-row"><div class="q-num">${i + 1}</div><div>${esc(q)}</div></div>`).join("");
+    }
+
+    function renderLogs() {
+      const el = document.getElementById("logs-list");
+      if (!state.logs.length) { el.innerHTML = ""; return; }
+      el.innerHTML = state.logs.map((l, i) => `
+        <div class="log-item">
+          <div class="log-meta"><span>${esc(l.date)}${l.doctor ? " · " + esc(l.doctor) : ""}</span><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="delLog(${i})">✕</button></div>
+          <p>${esc(l.note)}</p>
+        </div>`).join("");
+    }
+    window.delLog = i => { state.logs.splice(i,1); saveState(); renderLogs(); };
+
+    function renderGlossary() {
+      document.getElementById("glossary-list").innerHTML = GLOSSARY.map(g => `
+        <details class="mini-acc"><summary>${esc(g.term)}</summary><div class="mini-body">${esc(g.desc)}</div></details>`).join("");
+    }
+
+    function renderExtraQuestions() {
+      const box = document.getElementById("extra-questions-list");
+      box.innerHTML = EXTRA_ICU_QUESTIONS.map(g => `
+        <div class="group-label" style="margin-top:10px;">${esc(g.group)}</div>
+        ${g.items.map(q => `<div class="q-row" style="padding:10px 12px;"><div style="font-size:0.92rem;font-weight:500;">• ${esc(q)}</div></div>`).join("")}
+      `).join("");
+    }
+
+    function renderPrompts() {
+      let idx = 0;
+      document.getElementById("prompts-list").innerHTML = AI_PROMPT_GROUPS.map(g => {
+        const cards = g.items.map(item => {
+          const cur = idx++;
+          return `<div class="prompt-box"><strong>${esc(item.t)}</strong><p>${esc(item.p)}</p><button class="btn btn-primary btn-sm" onclick="copyPrompt(${cur})">Copy</button></div>`;
+        }).join("");
+        return `<details class="mini-acc"><summary>${esc(g.group)}</summary><div class="mini-body" style="padding:10px;">${cards}</div></details>`;
+      }).join("");
+    }
+    window.copyPrompt = i => copyText(FLAT_PROMPTS[i].p, "Prompt copied");
+
+    function applyLang(lang) {
+      state.lang = I18N[lang] ? lang : "en";
+      document.documentElement.lang = state.lang;
+      saveState();
+      const t = I18N[state.lang];
+      document.getElementById("lang-select").value = state.lang;
+      document.getElementById("t-emergency").innerHTML = t.emergency;
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("nav-home").textContent = t.nav.home;
+      document.getElementById("nav-checklist").textContent = t.nav.checklist;
+      document.getElementById("nav-icu").textContent = t.nav.icu;
+      document.getElementById("nav-more").textContent = t.nav.more;
+      document.getElementById("t-summary-title").textContent = t.summaryTitle;
+      document.getElementById("t-summary-sub").textContent = t.summarySub;
+      document.getElementById("t-contacts-title").textContent = t.contactsTitle;
+      document.getElementById("t-contacts-sub").textContent = t.contactsSub;
+      document.getElementById("t-bag-title").textContent = t.bagTitle;
+      document.getElementById("t-bag-sub").textContent = t.bagSub;
+      document.getElementById("t-prog-label").textContent = t.progLabel;
+      document.getElementById("t-icu-title").textContent = t.icuTitle;
+      document.getElementById("t-icu-sub").textContent = t.icuSub;
+      document.getElementById("t-log-title").textContent = t.logTitle;
+      document.getElementById("t-log-sub").textContent = t.logSub;
+      document.getElementById("t-glossary-title").textContent = t.glossaryTitle;
+      document.getElementById("t-glossary-sub").textContent = t.glossarySub;
+      document.getElementById("t-ai-title").textContent = t.aiTitle;
+      document.getElementById("t-ai-sub").textContent = t.aiSub;
+      renderChecklist();
+      renderQuestions();
+      applyUI(t.ui);
+    }
+
+
+    const WORLD_EMERGENCY = [
+      { c: "Global (112, works on many mobiles)", f: "🌍", amb: "112", alt: "" },
+      { c: "Afghanistan", f: "🇦🇫", amb: "119", alt: "102" },
+      { c: "Albania", f: "🇦🇱", amb: "127", alt: "112" },
+      { c: "Algeria", f: "🇩🇿", amb: "14", alt: "1548" },
+      { c: "Argentina", f: "🇦🇷", amb: "107", alt: "911" },
+      { c: "Armenia", f: "🇦🇲", amb: "103", alt: "112" },
+      { c: "Australia", f: "🇦🇺", amb: "000", alt: "112" },
+      { c: "Austria", f: "🇦🇹", amb: "144", alt: "112" },
+      { c: "Azerbaijan", f: "🇦🇿", amb: "103", alt: "112" },
+      { c: "Bahrain", f: "🇧🇭", amb: "999", alt: "112" },
+      { c: "Bangladesh", f: "🇧🇩", amb: "999", alt: "199" },
+      { c: "Belarus", f: "🇧🇾", amb: "103", alt: "112" },
+      { c: "Belgium", f: "🇧🇪", amb: "112", alt: "100" },
+      { c: "Bhutan", f: "🇧🇹", amb: "112", alt: "113" },
+      { c: "Bolivia", f: "🇧🇴", amb: "118", alt: "911" },
+      { c: "Bosnia and Herzegovina", f: "🇧🇦", amb: "124", alt: "112" },
+      { c: "Botswana", f: "🇧🇼", amb: "997", alt: "911" },
+      { c: "Brazil", f: "🇧🇷", amb: "192", alt: "190" },
+      { c: "Brunei", f: "🇧🇳", amb: "991", alt: "993" },
+      { c: "Bulgaria", f: "🇧🇬", amb: "112", alt: "150" },
+      { c: "Cambodia", f: "🇰🇭", amb: "119", alt: "117" },
+      { c: "Cameroon", f: "CM", amb: "119", alt: "112" },
+      { c: "Canada", f: "🇨🇦", amb: "911", alt: "" },
+      { c: "Chile", f: "🇨🇱", amb: "131", alt: "133" },
+      { c: "China", f: "🇨🇳", amb: "120", alt: "110" },
+      { c: "Colombia", f: "🇨🇴", amb: "123", alt: "125" },
+      { c: "Costa Rica", f: "CR", amb: "911", alt: "" },
+      { c: "Croatia", f: "🇭🇷", amb: "194", alt: "112" },
+      { c: "Cuba", f: "CU", amb: "104", alt: "106" },
+      { c: "Cyprus", f: "CY", amb: "112", alt: "199" },
+      { c: "Czech Republic", f: "🇨🇿", amb: "155", alt: "112" },
+      { c: "Denmark", f: "🇩🇰", amb: "112", alt: "" },
+      { c: "Dominican Republic", f: "DO", amb: "911", alt: "" },
+      { c: "Ecuador", f: "EC", amb: "911", alt: "" },
+      { c: "Egypt", f: "🇪🇬", amb: "123", alt: "122" },
+      { c: "El Salvador", f: "SV", amb: "911", alt: "" },
+      { c: "Estonia", f: "EE", amb: "112", alt: "" },
+      { c: "Ethiopia", f: "ET", amb: "907", alt: "911" },
+      { c: "Fiji", f: "FJ", amb: "911", alt: "910" },
+      { c: "Finland", f: "🇫🇮", amb: "112", alt: "" },
+      { c: "France", f: "🇫🇷", amb: "15", alt: "112" },
+      { c: "Georgia", f: "GE", amb: "112", alt: "" },
+      { c: "Germany", f: "🇩🇪", amb: "112", alt: "110" },
+      { c: "Ghana", f: "GH", amb: "193", alt: "112" },
+      { c: "Greece", f: "🇬🇷", amb: "166", alt: "112" },
+      { c: "Guatemala", f: "GT", amb: "123", alt: "110" },
+      { c: "Honduras", f: "HN", amb: "911", alt: "" },
+      { c: "Hong Kong", f: "🇭🇰", amb: "999", alt: "112" },
+      { c: "Hungary", f: "🇭🇺", amb: "104", alt: "112" },
+      { c: "Iceland", f: "IS", amb: "112", alt: "" },
+      { c: "India", f: "🇮🇳", amb: "108", alt: "112" },
+      { c: "Indonesia", f: "🇮🇩", amb: "118", alt: "112" },
+      { c: "Iran", f: "🇮🇷", amb: "115", alt: "110" },
+      { c: "Iraq", f: "🇮🇶", amb: "122", alt: "104" },
+      { c: "Ireland", f: "🇮🇪", amb: "112", alt: "999" },
+      { c: "Israel", f: "🇮🇱", amb: "101", alt: "100" },
+      { c: "Italy", f: "🇮🇹", amb: "118", alt: "112" },
+      { c: "Jamaica", f: "JM", amb: "110", alt: "119" },
+      { c: "Japan", f: "🇯🇵", amb: "119", alt: "110" },
+      { c: "Jordan", f: "JO", amb: "911", alt: "" },
+      { c: "Kazakhstan", f: "KZ", amb: "103", alt: "112" },
+      { c: "Kenya", f: "🇰🇪", amb: "999", alt: "112" },
+      { c: "Kuwait", f: "🇰🇼", amb: "112", alt: "" },
+      { c: "Latvia", f: "LV", amb: "113", alt: "112" },
+      { c: "Lebanon", f: "LB", amb: "140", alt: "112" },
+      { c: "Lithuania", f: "LT", amb: "112", alt: "" },
+      { c: "Luxembourg", f: "LU", amb: "112", alt: "" },
+      { c: "Malaysia", f: "🇲🇾", amb: "999", alt: "112" },
+      { c: "Maldives", f: "MV", amb: "102", alt: "119" },
+      { c: "Malta", f: "MT", amb: "112", alt: "" },
+      { c: "Mauritius", f: "MU", amb: "114", alt: "112" },
+      { c: "Mexico", f: "🇲🇽", amb: "911", alt: "" },
+      { c: "Morocco", f: "MA", amb: "15", alt: "19" },
+      { c: "Myanmar", f: "MM", amb: "192", alt: "199" },
+      { c: "Namibia", f: "NA", amb: "211111", alt: "112" },
+      { c: "Nepal", f: "🇳🇵", amb: "102", alt: "100" },
+      { c: "Netherlands", f: "🇳🇱", amb: "112", alt: "" },
+      { c: "New Zealand", f: "🇳🇿", amb: "111", alt: "" },
+      { c: "Nigeria", f: "🇳🇬", amb: "112", alt: "199" },
+      { c: "Norway", f: "🇳🇴", amb: "113", alt: "112" },
+      { c: "Oman", f: "🇴🇲", amb: "9999", alt: "112" },
+      { c: "Pakistan", f: "🇵🇰", amb: "1122", alt: "115" },
+      { c: "Panama", f: "PA", amb: "911", alt: "" },
+      { c: "Paraguay", f: "PY", amb: "141", alt: "911" },
+      { c: "Peru", f: "🇵🇪", amb: "106", alt: "105" },
+      { c: "Philippines", f: "🇵🇭", amb: "911", alt: "" },
+      { c: "Poland", f: "🇵🇱", amb: "999", alt: "112" },
+      { c: "Portugal", f: "🇵🇹", amb: "112", alt: "" },
+      { c: "Qatar", f: "🇶🇦", amb: "999", alt: "112" },
+      { c: "Romania", f: "🇷🇴", amb: "112", alt: "" },
+      { c: "Russia", f: "🇷🇺", amb: "103", alt: "112" },
+      { c: "Saudi Arabia", f: "🇸🇦", amb: "997", alt: "911" },
+      { c: "Serbia", f: "RS", amb: "194", alt: "112" },
+      { c: "Singapore", f: "🇸🇬", amb: "995", alt: "999" },
+      { c: "Slovakia", f: "SK", amb: "155", alt: "112" },
+      { c: "Slovenia", f: "SI", amb: "112", alt: "" },
+      { c: "South Africa", f: "🇿🇦", amb: "10177", alt: "112" },
+      { c: "South Korea", f: "🇰🇷", amb: "119", alt: "112" },
+      { c: "Spain", f: "🇪🇸", amb: "112", alt: "061" },
+      { c: "Sri Lanka", f: "🇱🇰", amb: "1990", alt: "119" },
+      { c: "Sweden", f: "🇸🇪", amb: "112", alt: "" },
+      { c: "Switzerland", f: "🇨🇭", amb: "144", alt: "112" },
+      { c: "Taiwan", f: "🇹🇼", amb: "119", alt: "110" },
+      { c: "Tanzania", f: "TZ", amb: "114", alt: "112" },
+      { c: "Thailand", f: "🇹🇭", amb: "1669", alt: "191" },
+      { c: "Tunisia", f: "TN", amb: "190", alt: "197" },
+      { c: "Turkey", f: "🇹🇷", amb: "112", alt: "" },
+      { c: "Uganda", f: "UG", amb: "112", alt: "999" },
+      { c: "Ukraine", f: "🇺🇦", amb: "103", alt: "112" },
+      { c: "United Arab Emirates (UAE)", f: "🇦🇪", amb: "998", alt: "999" },
+      { c: "United Kingdom (UK)", f: "🇬🇧", amb: "999", alt: "112" },
+      { c: "United States (USA)", f: "🇺🇸", amb: "911", alt: "" },
+      { c: "Uruguay", f: "UY", amb: "911", alt: "" },
+      { c: "Uzbekistan", f: "UZ", amb: "103", alt: "112" },
+      { c: "Venezuela", f: "VE", amb: "911", alt: "" },
+      { c: "Vietnam", f: "🇻🇳", amb: "115", alt: "113" },
+      { c: "Zambia", f: "ZM", amb: "991", alt: "999" },
+      { c: "Zimbabwe", f: "ZW", amb: "994", alt: "999" }
+    ];
+
+    function renderEmergencyBar() {
+      const found = WORLD_EMERGENCY.find(x => x.c === state.country) || WORLD_EMERGENCY[0];
+      const shortName = found.c.startsWith("Global") ? "Choose country" : found.c.split(" (")[0];
+      document.getElementById("open-country-btn").textContent = `${found.f} ${shortName}`;
+      const pills = [`<a class="call-btn" href="tel:${found.amb}">📞 ${found.amb}</a>`];
+      if (found.alt) pills.push(`<a class="call-btn" href="tel:${found.alt}">📞 ${found.alt}</a>`);
+      document.getElementById("emergency-pills").innerHTML = pills.join("");
+    }
+
+    function renderCountryList(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = WORLD_EMERGENCY.filter(x => x.c.toLowerCase().includes(q) || x.amb.includes(q) || (x.alt && x.alt.includes(q)));
+      const box = document.getElementById("country-list");
+      if (!filtered.length) {
+        box.innerHTML = `<p class="sub" style="padding:12px;">No match found. Try <strong>Global (112)</strong> or check your local emergency number.</p>`;
+        return;
+      }
+      box.innerHTML = filtered.map(x => {
+        const nums = x.alt ? `${x.amb} / ${x.alt}` : x.amb;
+        return `<div class="country-row" data-country="${esc(x.c)}">
+          <div><strong>${x.f} ${esc(x.c)}</strong><small>Tap to set as your emergency number</small></div>
+          <a class="num-badge" href="tel:${x.amb}" onclick="event.stopPropagation()">${nums}</a>
+        </div>`;
+      }).join("");
+      box.querySelectorAll(".country-row").forEach(row => {
+        row.addEventListener("click", () => {
+          state.country = row.dataset.country;
+          saveState();
+          renderEmergencyBar();
+          document.getElementById("country-modal").classList.remove("open");
+          toast("Emergency number updated");
+        });
+      });
+    }
+
+    loadState();
+
+    document.querySelectorAll(".persist").forEach(el => {
+      if (state.fields[el.id] !== undefined) el.value = state.fields[el.id];
+      el.addEventListener("input", () => { state.fields[el.id] = el.value; saveState(); renderPreview(); });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("lang-select").addEventListener("change", e => applyLang(e.target.value));
+
+    document.getElementById("add-contact-btn").addEventListener("click", () => {
+      const name = document.getElementById("c-name").value.trim();
+      const role = document.getElementById("c-role").value.trim();
+      const phone = document.getElementById("c-phone").value.trim();
+      if (!name || !phone) return toast("Enter name and phone");
+      state.contacts.push({ name, role, phone });
+      saveState();
+      document.getElementById("c-name").value = "";
+      document.getElementById("c-role").value = "";
+      document.getElementById("c-phone").value = "";
+      renderContacts(); renderPreview(); toast("Contact saved");
+    });
+
+    document.getElementById("copy-summary-btn").addEventListener("click", () => copyText(buildSummary(), "Summary copied"));
+    document.getElementById("wa-summary-btn").addEventListener("click", () => window.open("https://wa.me/?text=" + encodeURIComponent(buildSummary()), "_blank", "noopener"));
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+    document.getElementById("reset-checks-btn").addEventListener("click", () => {
+      if (confirm("Reset all checkboxes?")) { state.checks = {}; saveState(); renderChecklist(); toast("Reset done"); }
+    });
+
+    document.getElementById("save-log-btn").addEventListener("click", () => {
+      const note = document.getElementById("log-note").value.trim();
+      const doctor = document.getElementById("log-doctor").value.trim();
+      if (!note) return toast("Write an update first");
+      const date = new Date().toLocaleString(undefined, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      state.logs.unshift({ date, doctor, note });
+      saveState();
+      document.getElementById("log-note").value = "";
+      document.getElementById("log-doctor").value = "";
+      renderLogs(); toast("Update saved");
+    });
+
+    document.getElementById("wa-logs-btn").addEventListener("click", () => {
+      if (!state.logs.length) return toast("No updates yet");
+      const l = state.logs[0];
+      window.open("https://wa.me/?text=" + encodeURIComponent(`ICU Update (${l.date}${l.doctor ? " - " + l.doctor : ""}):\n${l.note}`), "_blank", "noopener");
+    });
+
+    document.getElementById("share-app-btn").addEventListener("click", () => {
+      window.open("https://wa.me/?text=" + encodeURIComponent("Free Family Emergency & ICU Guide by Dr Krishna K Chaitanya (Health for All): " + window.location.href), "_blank", "noopener");
+    });
+
+    document.getElementById("clear-all-btn").addEventListener("click", () => {
+      if (confirm("Clear all saved details from this phone?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { lang: state.lang, fields: {}, checks: {}, contacts: [], logs: [] };
+        document.querySelectorAll(".persist").forEach(el => el.value = "");
+        renderContacts(); renderChecklist(); renderLogs(); renderPreview(); renderEmergencyBar();
+        toast("All data cleared");
+      }
+    });
+
+    document.getElementById("open-country-btn").addEventListener("click", () => {
+      document.getElementById("country-modal").classList.add("open");
+      document.getElementById("country-search").value = "";
+      renderCountryList("");
+      setTimeout(() => document.getElementById("country-search").focus(), 100);
+    });
+    document.getElementById("close-country-btn").addEventListener("click", () => {
+      document.getElementById("country-modal").classList.remove("open");
+    });
+    document.getElementById("country-modal").addEventListener("click", (e) => {
+      if (e.target.id === "country-modal") document.getElementById("country-modal").classList.remove("open");
+    });
+    document.getElementById("country-search").addEventListener("input", (e) => renderCountryList(e.target.value));
+
+    renderEmergencyBar();
+    renderContacts();
+    renderExtraQuestions();
+    renderGlossary();
+    renderPrompts();
+    renderLogs();
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    applyLang(urlLang || state.lang || "en");
+    renderPreview();
+
+    let installEvent = null;
+    const installBtn = document.getElementById("install-btn");
+    if (window.matchMedia("(display-mode: standalone)").matches) installBtn.style.display = "none";
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; });
+    window.addEventListener("appinstalled", () => installBtn.style.display = "none");
+    installBtn.addEventListener("click", () => {
+      if (installEvent) { installEvent.prompt(); installEvent = null; }
+      else alert("iPhone: tap Share, then Add to Home Screen.\nAndroid: open the browser menu, then tap Add to Home screen or Install app.");
+    });
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
