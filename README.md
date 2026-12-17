@@ -3,8 +3,8 @@
 
 A free, private, offline-ready web app designed to help families stay calm, organized, and informed during medical emergencies and ICU admissions.
 
-**Open the free tool:** https://github.com/apprajauniq/family-icu-guide
 
+Open the free tool: [https://apprajauniq.github.io/family-icu-guide/](https://apprajauniq.github.io/family-icu-guide/)
 *By Dr Krishna K Chaitanya, Critical Care Physician — Health for All*
 
 ## What's Inside
